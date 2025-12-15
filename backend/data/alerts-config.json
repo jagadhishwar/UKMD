@@ -1,0 +1,15 @@
+{
+  "thresholds": {
+    "battery": 10.5,
+    "rainfall": 300,
+    "staleHours": 1
+  },
+  "recipients": {
+    "phones": [
+      "+919966114478"
+    ],
+    "emails": [
+      "jagadhiswar.v@gmail.com"
+    ]
+  }
+}

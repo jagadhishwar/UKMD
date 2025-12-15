@@ -1,0 +1,152 @@
+S/N,Station Name,Type,District,Station  ID,Com.
+1,Masi,ARG,Almora,4683081C,GPRS
+2,Almora,AWS,Almora,46832022,GPRS
+3,Bhainsiya Chhana,AWS,Almora,4682D25C,GPRS
+4,Bhikiyasain,AWS,Almora,468306CE,GPRS
+5,Chaukhutiya,AWS,Almora,4682DC8E,GPRS
+6,Dwarhat,AWS,Almora,4682E7C6,GPRS
+7,Jageshwar,AWS,Almora,4682E914,GPRS
+8,Jainti,AWS,Almora,4682FA62,GPRS
+9,Sitlakhet,AWS,Almora,468315B8,GPRS
+10,Sult,AWS,Almora,46831B6A,GPRS
+11,Takula,AWS,Almora,4682F4B0,GPRS
+12,Dangoli,ARG,Bageshwar,468356B2,GPRS
+13,Koosani,ASG,Bageshwar,46834B16,GPRS
+14,Bageshwar,AWS,Bageshwar,46832EF0,GPRS
+15,Garud,AWS,Bageshwar,46833D86,GPRS
+16,Kandaa,AWS,Bageshwar,46833354,GPRS
+17,Kosanai,AWS,Bageshwar,468345C4,GPRS
+18,Loharkhet/Song,AWS,Bageshwar,46836328,GPRS
+19,Shamadhura,AWS,Bageshwar,46835860,GPRS
+20,Aulli,ASG,Chamoli,468249EC,GPRS
+21,Dewal,AWS,Chamoli,468272A4,GPRS
+22,Ghat,AWS,Chamoli,46826F00,GPRS
+23,Gochar,AWS,Chamoli,46825A9A,GPRS
+24,Karnaprayag,AWS,Chamoli,46825448,GPRS
+25,Pandukeshwar,AWS,Chamoli,46821742,GPRS
+26,Pokhari,AWS,Chamoli,468261D2,GPRS
+27,Tapovan,AWS,Chamoli,468222D8,GPRS
+28,Tharalai,AWS,Chamoli,46827C76,GPRS
+29,Banbasa,ARG,Champaawat,4683D0A6,GPRS
+30,Lohaghaat,ASG,Champaawat,4683F898,GPRS
+31,Chalthi,AWS,Champaawat,4683DE74,GPRS
+32,Champaawat,AWS,Champaawat,4683BB92,GPRS
+33,Devidhura,AWS,Champaawat,4683EBEE,GPRS
+34,Lohaaghat,AWS,Champaawat,4683F64A,GPRS
+35,Tanakpuer,AWS,Champaawat,4683C3D0,GPRS
+36,Asharori,ARG,Dehradun,4680B24E,GPRS
+37,Sahastradhara,ARG,Dehradun,4680D7A8,GPRS
+38,UttTechUni,ARG,Dehradun,4680BC9C,GPRS
+39,Vikasnagar,ARG,Dehradun,4680A138,GPRS
+40,Chakraataa,ASG,Dehradun,46807982,GPRS
+41,Musorie,ASG,Dehradun,4680CA0C,GPRS
+42,Chakrata,AWS,Dehradun,46807750,GPRS
+43,Kalsi,AWS,Dehradun,46808906,GPRS
+44,Koti,AWS,Dehradun,46809A70,GPRS
+45,Lakhamandal,AWS,Dehradun,468087D4,GPRS
+46,Mussoorie,AWS,Dehradun,4680C4DE,GPRS
+47,Nagthat,AWS,Dehradun,468094A2,GPRS
+48,Railwala,AWS,Dehradun,4680ECE0,GPRS
+49,Sahaspur ,AWS,Dehradun,4680AFEA,GPRS
+50,Chandi Devi,ARG,Haridwar,4680FF96,GPRS
+51,Jawalapur,ARG,Haridwar,4680F144,GPRS
+52,Nirangarpur,ARG,Haridwar,468125D6,GPRS
+53,Bhagwanpur,AWS,Haridwar,46810DE8,GPRS
+54,Haridwar,AWS,Haridwar,46857E42.,GPRS
+55,Khanpur,AWS,Haridwar,4681104C,GPRS
+56,Laksar,AWS,Haridwar,46811E9E,GPRS
+57,Narsan Kurdi,AWS,Haridwar,4681033A,GPRS
+58,Bhimtal,ARG,Naintal,4683705E,GPRS
+59,Chorgallia,ARG,Naintal,4683A8E4,GPRS
+60,Mukteshwar,ASG,Naintal,4683B540,GPRS
+61, Aulii,AWS,Naintal,4682473E,GPRS
+62,Betalghat,AWS,Naintal,468380DA,GPRS
+63,Dharichuala,AWS,Naintal,4.68E+12,GPRS
+64,Haldwani,AWS,Naintal,46839D7E,GPRS
+65,Kaladhungi,AWS,Naintal,4683A636,GPRS
+66,Naintal,AWS,Naintal,46837E8C,GPRS
+67,Pancheshwar,AWS,Naintal,468404FA,GPRS
+68,Pati,AWS,Naintal,4683E53C,GPRS
+69,Ramnagar,AWS,Naintal,468393AC,GPRS
+70,Bhaarsar,ASG,Pauri,46817B78,GPRS
+71,Kalagarh,AWS,Pauri,46815D94,GPRS
+72,Kotdwar,AWS,Pauri,46815346,GPRS
+73,Laldhang,AWS,Pauri,4681680E,GPRS
+74,Landsdown,AWS,Pauri,46819658,GPRS
+75,Nainnidanda,AWS,Pauri,46814EE2,GPRS
+76,Parpunda Khal,AWS,Pauri,468136A0,GPRS
+77,Pauri,AWS,Pauri,46812B04,GPRS
+78,Rikhnikhal,AWS,Pauri,4681852E,GPRS
+79,Rishikesh,AWS,Pauri,4680D97A,GPRS
+80,Satpuli,AWS,Pauri,46813872,GPRS
+81,Srinagar,AWS,Pauri,46814030,GPRS
+82,Syunsi,AWS,Pauri,46818BFC,GPRS
+83,Thailisain,AWS,Pauri,468175AA,GPRS
+84,Yamkeshwar,AWS,Pauri,468166DC,GPRS
+85,Berinag,ARG,Pithoragarh,4684195E,GPRS
+86,Ganai Gangoli,ARG,Pithoragarh,468447F0,GPRS
+87,Jhulaghat,ARG,Pithoragarh,46846FCE,GPRS
+88,Pithoragarh-Thal,ARG,Pithoragarh,4684178C,GPRS
+89,Tawaghat,ARG,Pithoragarh,46843160,GPRS
+90,Munsyarii,ASG,Pithoragarh,46845486,GPRS
+91,DharIchuwla,AWS,Pithoragarh,46842CC4,GPRS
+92,Didihat,AWS,Pithoragarh,4684726A,GPRS
+93,Gangolihat,AWS,Pithoragarh,46842216,GPRS
+94,Jauljibi,AWS,Pithoragarh,4684611C,GPRS
+95,Kanalichhina,AWS,Pithoragarh,46840A28,GPRS
+96,Chopta,ASG,Rudra,4682CFF8,GPRS
+97,Kedarmath,ASG,Rudra,46829156,GPRS
+98,Agastyamuni,AWS,Rudra,4682B7BA,GPRS
+99,Dugalbitta,AWS,Rudra,4682A4CC,GPRS
+100,Jakholi,AWS,Rudra,4682B968,GPRS
+101,Kedarnath,AWS,Rudra,46828CF2,GPRS
+102,Rudraprayag,AWS,Rudra,4682C12A,GPRS
+103,Soneprayag,AWS,Rudra,46829f84,GPRS
+104,Ukhimath,AWS,Rudra,46828220,GPRS
+105,Baalganga/Budhakedar,ARG,Tehrie,4681988A,GPRS
+106,Chamba,ARG,Tehrie,4681AD10,GPRS
+107,Jakhnidhar,ARG,Tehrie,4681D552,GPRS
+108,Pratapnagar,ARG,Tehrie,4681E0C8,GPRS
+109,Dhanlti,ASG,Tehrie,4681C624,GPRS
+110,Chamiyala/Lata,AWS,Tehrie,4681A3C2,GPRS
+111,Chandrabadni,AWS,Tehrie,4681DB80,GPRS
+112,Dangchaura/Kirtinagar,AWS,Tehrie,4681FD6C,GPRS
+113,Dhanolti,AWS,Tehrie,4681BE66,GPRS
+114,Kanatal,AWS,Tehrie,4681B0B4,GPRS
+115,Mukhim,AWS,Tehrie,4681EE1A,GPRS
+116,Nainbagh,AWS,Tehrie,4681C8F6,GPRS
+117,Narendra nagar,AWS,Tehrie,4681F3BE,GPRS
+118,New Tehri,AWS,Tehrie,46858014,GPRS
+119,Gadarpur,ARG,Udam Singh Nagar,4684AAD0,GPRS
+120,Gularbhoj,ARG,Udam Singh Nagar,4684B774,GPRS
+121,Kichha,ARG,Udam Singh Nagar,46849198,GPRS
+122,Sultanpur Patti,ARG,Udam Singh Nagar,4684A402,GPRS
+123,Bajpur,AWS,Udam Singh Nagar,46847CB8,GPRS
+124,Kashipur,AWS,Udam Singh Nagar,46849F4A,GPRS
+125,Khatima,AWS,Udam Singh Nagar,468482EE,GPRS
+126,Rudrapur,AWS,Udam Singh Nagar,46858EC6,GPRS
+127,Haarsil,ASG,Uttarkashi,468042CA,GPRS
+128,Jankchati,ASG,Uttarkashi,4680272C,GPRS
+129,Barkot,AWS,Uttarkashi,46806AF4,GPRS
+130,Chinyalisaur,AWS,Uttarkashi,46804C18,GPRS
+131,Chirbasa/UCOST,AWS,Uttarkashi,46859362,GPRS
+132,Dunda,AWS,Uttarkashi,46806426,GPRS
+133,Harsil,AWS,Uttarkashi,46803A88,GPRS
+134,Jankichatti,AWS,Uttarkashi,46805F6E,GPRS
+135,Mori,AWS,Uttarkashi,468001C0,GPRS
+136,Naugaon,AWS,Uttarkashi,468051BC,GPRS
+137,Rajgarhi,AWS,Uttarkashi,46801C64,GPRS
+138,Bastiia,ARG,Champawaat,4683CD02,SAT
+139,Dana,ARG,Bageshwar,46836DFA,SAT
+140,Mana,ARG,Chamoli,46821990,SAT
+141,Bhadrinath,ASG,Chamoli,46820AE6,SAT
+142,Gangariya,ASG,Chamoli,46823F7C,SAT
+143,Badrinath,AWS,Chamoli,46820434,SAT
+144,Ghangariya,AWS,Chamoli,468231AE,SAT
+145,Dugtu,AWS,Pithoragarh,46845A54,SAT
+146,Gunji,AWS,Pithoragarh,46844922,SAT
+147,Narayan Ashram,AWS,Pithoragarh,46843FB2,SAT
+148,Gangotri,ASG,Uttarkashi,4680345A,SAT
+149,Gangothri,AWS,Uttarkashi,468029FE,SAT
+150,Naitwar,AWS,Uttarkashi,468012B6,SAT
+151,Sankri,AWS,Uttarkashi,46800F12,SAT

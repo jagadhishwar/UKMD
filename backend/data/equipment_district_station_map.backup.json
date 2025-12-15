@@ -1,0 +1,528 @@
+{
+    "AWS": {
+        "CHAMOLI": [
+            {
+                "station_name": "AWS-Dewal",
+                "station_id": "468272A4",
+                "table_name": "dewal",
+                "coordinates": "30° 06' 05.000\" N,79° 22' 15.000\" E"
+            },
+            {
+                "station_name": "AWS-Ghat",
+                "station_id": "46826F00",
+                "table_name": "ghat",
+                "coordinates": "30° 16' 10.000\" N,79° 25' 20.000\" E"
+            },
+			{
+                "station_name": "AWS-Gochar",
+                "station_id": "46825A9A",
+                "table_name": "gochar",
+                "coordinates": "30° 17' 30.000\" N,79° 20' 20.000\" E"
+            },
+			{
+                "station_name": "AWS-Karnaprayag",
+                "station_id": "46825448",
+                "table_name": "karnaprayag",
+                "coordinates": "30° 15' 40.000\" N,79° 15' 35.000\" E"
+            },
+			{
+                "station_name": "AWS-Pandukeshwar",
+                "station_id": "46821742",
+                "table_name": "pandukeshwar",
+                "coordinates": "30° 39' 40.000\" N,79° 34' 10.000\" E"
+            },
+			{
+                "station_name": "AWS-Pokhari",
+                "station_id": "468261D2",
+                "table_name": "pokhari",
+                "coordinates": "30° 21' 40.000\" N,79° 24' 40.000\" E"
+            },
+			{
+                "station_name": "AWS-Tapovan",
+                "station_id": "468222D8",
+                "table_name": "tapovan",
+                "coordinates": "30° 33' 05.000\" N,79° 35' 25.000\" E"
+            },
+			{
+                "station_name": "AWS-Tharalai",
+                "station_id": "46827C76",
+                "table_name": "tharalai",
+                "coordinates": "30° 04' 15.000\" N,79° 33' 35.000\" E"
+            },
+			{
+                "station_name": "AWS-Badrinath",
+                "station_id": "46820434",
+                "table_name": "badrinath",
+                "coordinates": "30° 44' 12.000\" N,79° 29' 06.000\" E"
+            },
+			{
+                "station_name": "AWS-Ghangariya",
+                "station_id": "468231AE",
+                "table_name": "ghangariya",
+                "coordinates": "30° 43' 50.000\" N,79° 36' 30.000\" E"
+            }
+        ],
+		"DEHRADUN": [
+            {
+                "station_name": "AWS-Lakhamandal",
+                "station_id": "468087D4",
+                "table_name": "lakhamandal",
+                "coordinates": "30° 44' 05.000\" N,78° 05' 25.000\" E"
+            },
+            {
+                "station_name": "AWS-Mussoorie",
+                "station_id": "4680C4DE",
+                "table_name": "mussoorie",
+                "coordinates": "30° 27' 00.000\" N,78° 04' 40.000\" E"
+            },
+			{
+                "station_name": "AWS-Nagthat",
+                "station_id": "468094A2",
+                "table_name": "nagthat",
+                "coordinates": "30° 36' 15.000\" N,77° 55' 40.000\" E"
+            },
+			{
+                "station_name": "AWS-Railwala",
+                "station_id": "4680ECE0",
+                "table_name": "railwala",
+                "coordinates": "30° 02' 50.000\" N,78° 14' 25.000\" E"
+            },
+			{
+                "station_name": "AWS-Sahaspur",
+                "station_id": "4680AFEA",
+                "table_name": "sahaspur",
+                "coordinates": "30° 22' 45.000\" N,77° 52' 35.000\" E"
+            },
+			{
+                "station_name": "AWS-Chakrata",
+                "station_id": "46807750",
+                "table_name": "chakrata",
+                "coordinates": "30° 42' 20.000\" N,77° 52' 10.000\" E"
+            },
+			{
+                "station_name": "AWS-Kalsi",
+                "station_id": "46808906",
+                "table_name": "kalsi",
+                "coordinates": "30\u00b0 27' 24.111\" N,78\u00b0 3' 53.020\" E"
+            },
+			{
+                "station_name": "AWS-Koti",
+                "station_id": "46809A70",
+                "table_name": "koti",
+                "coordinates": "30\u00b0 27' 24.111\" N,78\u00b0 3' 53.020\" E"
+            }
+        ],
+        "RUDRAPRAYAG": [
+            {
+                "station_name": "AWS-SPRG",
+                "station_id": "46829F84",
+                "table_name": "soneprayag",
+                "coordinates": "30\u00b0 38' 9.002\" N,78\u00b0 59' 58.719\" E"
+            },
+            {
+                "station_name": "AWS-RPYG",
+                "station_id": "4682C12A",
+                "table_name": "rudraprayag",
+                "coordinates": "30\u00b0 17' 8.870\" N,78\u00b0 59' 4.547\" E"
+            }
+        ],
+        "UTTARKASHI": [
+            {
+                "station_name": "AWS-JCTI",
+                "station_id": "46805F6E",
+                "table_name": "jankichatti",
+                "coordinates": "30\u00b0 58' 39.594\" N,78\u00b0 26' 27.579\" E"
+            }
+        ],
+        "BAGESHWAR": [
+            {
+                "station_name": "AWS-Bageshwar",
+                "station_id": "46832EF0",
+                "table_name": "bageshwar",
+                "coordinates": "29\u00b0 50' 17.010\" N,79\u00b0 45' 51.306\" E"
+            },
+			{
+                "station_name": "AWS-Garud",
+                "station_id": "46833D86",
+                "table_name": "garud",
+                "coordinates": "29° 50' 40.000\" N,79° 38' 10.000\" E"
+            },
+			{
+                "station_name": "AWS-Kandaa",
+                "station_id": "46833D86",
+                "table_name": "Kandaa",
+                "coordinates": "29° 54' 05.000\" N,79° 37' 30.000\" E"
+            },
+			{
+                "station_name": "AWS-Kosanai",
+                "station_id": "468345C4",
+                "table_name": "kosanai",
+                "coordinates": "29° 54' 05.000\" N,79° 37' 30.000\" E"
+            },
+			{
+                "station_name": "AWS-Loharkhet/Song",
+                "station_id": "46836328",
+                "table_name": "Loharkhet/Song",
+                "coordinates": "29° 56' 10.000\" N,79° 53' 05.000\" E"
+            },
+			{
+                "station_name": "AWS-Shamadhura",
+                "station_id": "46835860",
+                "table_name": "Loharkhet/Song",
+                "coordinates": "29° 53' 35.000\" N,79° 58' 45.000\" E"
+            }			
+        ],
+        "CHAMPAWAT": [
+            {
+                "station_name": "AWS-Devidhura",
+                "station_id": "4683EBEE",
+                "table_name": "devidhura",
+                "coordinates": "29° 22' 45.000\" N,79° 57' 50.000\" E"
+            },
+			{
+                "station_name": "AWS-Chalthi",
+                "station_id": "4683DE74",
+                "table_name": "chalthi",
+                "coordinates": "29° 15' 20.000\" N,80° 08' 40.000\" E"
+            },
+			{
+                "station_name": "AWS-Champaawat",
+                "station_id": "4683BB92",
+                "table_name": "champaawat",
+                "coordinates": "29° 20' 50.000\" N,80° 06' 20.000\" E"
+            },
+            {
+                "station_name": "AWS-Tanakpuer",
+                "station_id": "4683C3D0",
+                "table_name": "tanakpuer",
+                "coordinates": "29° 04' 30.000\" N,80° 07' 30.000\" E"
+            },
+            {
+                "station_name": "AWS-Lohaaghat",
+                "station_id": "4683F64A",
+                "table_name": "lohaghaat",
+                "coordinates": "29° 24' 05.000\" N,80° 05' 05.000\" E"
+            }
+        ],
+        "NAINITAL": [
+            {
+                "station_name": "AWS-NATL",
+                "station_id": "46837E8C",
+                "table_name": "naintal",
+                "coordinates": "29\u00b0 23' 13.149\" N,79\u00b0 27' 7.697\" E"
+            }
+        ],
+        "PAURI": [
+            {
+                "station_name": "AWS-PORI",
+                "station_id": "46812B04",
+                "table_name": "pauri",
+                "coordinates": "30\u00b0 9' 10.271\" N,78\u00b0 46' 9.955\" E"
+            },
+            {
+                "station_name": "AWS-KWAR",
+                "station_id": 46815346,
+                "table_name": "kotdwar",
+                "coordinates": "29\u00b0 45' 15.759\" N,78\u00b0 31' 20.447\" E"
+            }
+        ],
+        "HARIDWAR": [
+            {
+                "station_name": "AWS-HDWR",
+                "station_id": "46857E42",
+                "table_name": "haridwar",
+                "coordinates": "29\u00b0 57' 8.167\" N,78\u00b0 9' 46.176\" E"
+            },
+            {
+                "station_name": "AWS-KPUR",
+                "station_id": "4681104C",
+                "table_name": "khanpur",
+                "coordinates": "29\u00b039'10.5\"N 78\u00b001'30.4\"E"
+            }
+        ],
+        "TEHRI": [
+            {
+                "station_name": "AWS-NNGR",
+                "station_id": "4681F3BE",
+                "table_name": "narendra nagar",
+                "coordinates": "30\u00b012'46.0\"N 78\u00b019'36.5\"E"
+            }
+        ],
+        "ALMORA": [
+		  {
+			"station_name": "Jainti",
+			"station_id": "4682FA62",
+			"table_name": "jainti",
+			"coordinates": "29\u00b0 31' 22.000\" N,79\u00b0 49' 40.000\" E"
+		  },
+		  {
+			"station_name": "AWS-Bhainsiya Chhana",
+			"station_id": "4682D25C",
+			"table_name": "bhainsiya chhana",
+			"coordinates": "29\u00b0 37' 15.400\" N,79\u00b0 41' 12.300\" E"
+		  },
+		  {
+			"station_name": "AWS-Almora",
+			"station_id": "46832022",
+			"table_name": "almora",
+			"coordinates": "29\u00b0 36' 05.200\" N,79\u00b0 39' 48.900\" E"
+		  },
+		  {
+			"station_name": "Bhikiyasain",
+			"station_id": "468306CE",
+			"table_name": "bhikiyasain",
+			"coordinates": "29\u00b0 44' 22.100\" N,79\u00b0 23' 33.500\" E"
+		  },
+		  {
+			"station_name": "Chaukhutiya",
+			"station_id": "4682DC8E",
+			"table_name": "chaukhutiya",
+			"coordinates": "29\u00b0 41' 50.700\" N,79\u00b0 25' 18.400\" E"
+		  },
+		  {
+			"station_name": "Dwarhat",
+			"station_id": "4682E7C6",
+			"table_name": "dwarhat",
+			"coordinates": "29\u00b0 46' 25.100\" N,79\u00b0 26' 10.500\" E"
+		  },
+		  {
+			"station_name": "Jageshwar",
+			"station_id": "4682E914",
+			"table_name": "jageshwar",
+			"coordinates": "29\u00b0 41' 12.800\" N,79\u00b0 46' 08.900\" E"
+		  },
+		  {
+			"station_name": "Sitlakhet",
+			"station_id": "468315B8",
+			"table_name": "Sitlakhet",
+			"coordinates": "29\u00b0 40' 02.600\" N,79\u00b0 29' 45.200\" E"
+		  },
+		  {
+			"station_name": "Sult",
+			"station_id": "46831B6A",
+			"table_name": "sult",
+			"coordinates": "29\u00b0 42' 38.900\" N,79\u00b0 24' 05.100\" E"
+		  },
+		  {
+			"station_name": "Takula",
+			"station_id": "4682F4B0",
+			"table_name": "takula",
+			"coordinates": "29\u00b0 47' 11.480\" N,79\u00b0 30' 29.050\" E"
+		  }
+		]
+
+    },
+    "ASG": {
+        "CHAMOLI": [
+            {
+                "station_name": "ASG-Aulli",
+                "station_id": "468249EC",
+                "table_name": "aulii",
+                "coordinates": "30° 06' 05.000\" N,79° 22' 15.000\" E"
+            },
+			{
+                "station_name": "ASG-Bhadrinath",
+                "station_id": "46820AE6",
+                "table_name": "badrinath",
+                "coordinates": "30° 16' 10.000\" N,79° 25' 20.000\" E"
+            },
+			{
+                "station_name": "ASG-Gangariya",
+                "station_id": "46823F7C",
+                "table_name": "aulii",
+                "coordinates": "30° 17' 30.000\" N,79° 20' 20.000\" E"
+            }
+        ],
+		"UTTARKASHI": [
+            {
+                "station_name": "ASG-JCTI",
+                "station_id": "4680272C",
+                "table_name": "jankichatti",
+                "coordinates": "30\u00b0 58' 39.594\" N,78\u00b0 26' 27.579\" E"
+            }
+        ],
+        "CHAMPAWAT": [
+            {
+                "station_name": "ASG-Lohaghaat",
+                "station_id": "4683F898",
+                "table_name": "lohaghaat",
+                "coordinates": "29° 15' 20.000\" N,80° 08' 40.000\" E"
+            }
+        ],
+        "TEHRI": [
+            {
+                "station_name": "ASG-DLTI",
+                "station_id": "4681C624",
+                "table_name": "dhanlti",
+                "coordinates": "30\u00b0 25' 28.878\" N,78\u00b0 14' 49.773\" E"
+            }
+        ],
+		"BAGESHWAR": [
+            {
+                "station_name": "ASG-Koosani",
+                "station_id": "46834B16",
+                "table_name": "kosanai",
+                "coordinates": "29° 54' 20.000\" N,79° 52' 15.000\" E"
+            }
+        ],
+		"DEHRADUN": [
+            {
+                "station_name": "ASG-Chakraataa",
+                "station_id": "46807982",
+                "table_name": "chakraataa",
+                "coordinates": "30° 42' 20.000\" N,77° 52' 10.000\" E"
+            },
+			{
+                "station_name": "ASG-Musorie",
+                "station_id": "4680CA0C",
+                "table_name": "musorie",
+                "coordinates": "30° 27' 00.000\" N,78° 04' 40.000\" E"
+            }
+        ]
+    },
+    "ARG": {
+        "DEHRADUN": [
+            {
+                "station_name": "ARG-Asharori",
+                "station_id": "4680B24E",
+                "table_name": "asharori",
+                "coordinates": "30\u00b0 14' 58.800\"N,77\u00b0 58' 51.730\"E"
+            },
+			{
+                "station_name": "ARG-Sahastradhara",
+                "station_id": "4680D7A8",
+                "table_name": "sahastradhara",
+                "coordinates": "30° 23' 12.000\" N,78° 07' 48.000\" E"
+            },
+			{
+                "station_name": "ARG-UttTechUni",
+                "station_id": "4680BC9C",
+                "table_name": "utttechuni",
+                "coordinates": "30° 24' 30.000\" N,77° 59' 55.000\" E"
+            },
+			{
+                "station_name": "ARG-Vikasnagar",
+                "station_id": "4680A138",
+                "table_name": "Vikasnagar",
+                "coordinates": "30° 27' 05.000\" N,77° 46' 20.000\" E"
+            }
+        ],
+		"CHAMPAWAT": [
+            {
+                "station_name": "ARG-Banbasa",
+                "station_id": "4683D0A6",
+                "table_name": "banbasa",
+                "coordinates": "28° 59' 42.000\" N,80° 05' 18.000\" E"
+            },
+			{
+                "station_name": "ARG-Bastiia",
+                "station_id": "4683CD02",
+                "table_name": "bastiia",
+                "coordinates": "29° 18' 25.000\" N,80° 03' 45.000\" E"
+            }
+			
+        ],
+		"CHAMOLI": [
+            {
+                "station_name": "ARG-Mana",
+                "station_id": "46821990",
+                "table_name": "mana",
+                "coordinates": "30° 31' 45.000\" N,79° 34' 15.000\" E"
+            }
+        ],
+        "NAINITAL": [
+            {
+                "station_name": "ARG-BMTL",
+                "station_id": "4683705E",
+                "table_name": "bhimtal",
+                "coordinates": "29\u00b0 20' 32.514\" N,79\u00b0 33' 50.447\" E"
+            }
+        ],
+        "HARIDWAR": [
+            {
+                "station_name": "ARG-Jawalapur",
+                "station_id": "4680F144",
+                "table_name": "jawalapur",
+                "coordinates": "29° 55' 37.200\" N,78° 07' 26.400\" E"
+            },
+			{
+                "station_name": "ARG-Chandi Devi",
+                "station_id": "4680FF96",
+                "table_name": "chandi devi",
+                "coordinates": "29° 55' 33.600\" N,78° 11' 09.600\" E"
+            },
+			{
+                "station_name": "ARG-Nirangarpur",
+                "station_id": "468125D6",
+                "table_name": "Nirangarpur",
+                "coordinates": "29° 50' 09.600\" N,78° 01' 19.200\" E"
+            },
+			{
+                "station_name": "ARG-Bhagwanpur",
+                "station_id": "46810DE8",
+                "table_name": "bhagwanpur",
+                "coordinates": "29° 52' 12.000\" N,77° 53' 02.400\" E"
+            },
+			{
+                "station_name": "ARG-Haridwar",
+                "station_id": "46857E42.",
+                "table_name": "haridwar",
+                "coordinates": "29° 57' 32.400\" N,78° 09' 50.400\" E"
+            },
+			{
+                "station_name": "ARG-Khanpur",
+                "station_id": "4681104C",
+                "table_name": "khanpur",
+                "coordinates": "29° 39' 50.400\" N,77° 57' 25.200\" E"
+            },
+			{
+                "station_name": "ARG-Laksar",
+                "station_id": "46811E9E",
+                "table_name": "laksar",
+                "coordinates": "29° 45' 14.400\" N,78° 02' 27.600\" E"
+            },
+			{
+                "station_name": "ARG-Narsan Kurdi",
+                "station_id": "4681033A",
+                "table_name": "narsan kurdi",
+                "coordinates": "29° 43' 48.000\" N,77° 58' 37.200\" E"
+            }
+        ],
+        "TEHRI": [
+            {
+                "station_name": "ARG-CHBA",
+                "station_id": "4681AD10",
+                "table_name": "chamba",
+                "coordinates": "30\u00b0 20' 48.504\" N,78\u00b0 23' 50.095\" E"
+            },
+            {
+                "station_name": "ARG-PNGR",
+                "station_id": "4681E0C8",
+                "table_name": "pratapnagar",
+                "coordinates": "30\u00b0 27' 18.112\" N,78\u00b0 29' 26.109\" E"
+            }
+        ],
+		"ALMORA": [
+            {
+                "station_name": "ARG-Masi",
+                "station_id": "4683081C",
+                "table_name": "almora",
+                "coordinates": "29\u00b0 38' 0.880\" N,79\u00b0 40' 54.498\" E"
+            }
+        ],
+		"BAGESHWAR": [
+            {
+                "station_name": "ARG-Dangoli",
+                "station_id": "468356B2",
+                "table_name": "Dangoli",
+                "coordinates": "29° 51' 12.000\" N,79° 44' 45.000\" E"
+            },
+			{
+                "station_name": "ARG-Dana",
+                "station_id": "46836DFA",
+                "table_name": "Dangoli",
+                "coordinates": "29° 48' 30.000\" N,79° 49' 20.000\" E"
+            }
+        ]
+    }
+}

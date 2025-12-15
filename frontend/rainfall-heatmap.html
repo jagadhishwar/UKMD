@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rainfall Heatmap - Uttarakhand Weather Portal</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden;
+      background: #1a1a2e;
+      color: #eee;
+    }
+    /* Banner */
+    .usdma-header { position: absolute; top:0; left:0; right:0; background:#1aa5a5; color:#fff; padding:10px 16px; display:flex; align-items:center; justify-content:space-between; z-index:1001 }
+    .usdma-header .left{ display:flex; align-items:center; gap:12px }
+    .usdma-header img.logo{ height:54px }
+    .usdma-header img.emblem{ height:60px }
+
+    #map {
+      position: absolute;
+      top: 72px;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    /* Control Panel */
+    .control-panel {
+      position: absolute;
+      top: 92px;
+      right: 20px;
+      background: rgba(26, 26, 46, 0.95);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      min-width: 320px;
+      max-height: 90vh;
+      overflow-y: auto;
+      backdrop-filter: blur(10px);
+    }
+
+    .control-panel h2 {
+      color: #4fc3f7;
+      font-size: 20px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .control-section {
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .control-section:last-child {
+      border-bottom: none;
+    }
+
+    .control-section h3 {
+      font-size: 14px;
+      color: #4fc3f7;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .time-range-buttons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .time-btn {
+      padding: 10px;
+      background: rgba(79, 195, 247, 0.2);
+      border: 1px solid #4fc3f7;
+      border-radius: 6px;
+      color: #4fc3f7;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .time-btn:hover {
+      background: rgba(79, 195, 247, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .time-btn.active {
+      background: #4fc3f7;
+      color: #1a1a2e;
+      font-weight: bold;
+    }
+
+    .data-type-selector {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .data-type-btn {
+      flex: 1;
+      padding: 10px;
+      background: rgba(156, 39, 176, 0.2);
+      border: 1px solid #9c27b0;
+      border-radius: 6px;
+      color: #ce93d8;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .data-type-btn:hover {
+      background: rgba(156, 39, 176, 0.3);
+    }
+
+    .data-type-btn.active {
+      background: #9c27b0;
+      color: white;
+      font-weight: bold;
+    }
+
+    .action-buttons {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .action-btn {
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+      color: white;
+    }
+
+    .btn-info {
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      color: white;
+    }
+
+    .btn-warning {
+      background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+      color: #1a1a2e;
+    }
+
+    /* Legend */
+    .legend {
+      position: absolute;
+      bottom: 30px;
+      left: 30px;
+      background: rgba(26, 26, 46, 0.95);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+
+    .legend h3 {
+      font-size: 16px;
+      margin-bottom: 12px;
+      color: #4fc3f7;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .legend-color {
+      width: 30px;
+      height: 20px;
+      border-radius: 4px;
+      margin-right: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Statistics Panel */
+    .stats-panel {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: rgba(26, 26, 46, 0.95);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      min-width: 280px;
+      backdrop-filter: blur(10px);
+    }
+
+    .stats-panel h2 {
+      font-size: 18px;
+      margin-bottom: 15px;
+      color: #4fc3f7;
+    }
+
+    .stat-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .stat-item:last-child {
+      border-bottom: none;
+    }
+
+    .stat-label {
+      color: #aaa;
+      font-size: 13px;
+    }
+
+    .stat-value {
+      color: #4fc3f7;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    /* Loading Overlay */
+    .loading-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      display: none;
+    }
+
+    .loading-overlay.active {
+      display: flex;
+    }
+
+    .spinner {
+      width: 60px;
+      height: 60px;
+      border: 4px solid rgba(79, 195, 247, 0.3);
+      border-top-color: #4fc3f7;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-text {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #4fc3f7;
+    }
+
+    /* District Filter */
+    .district-filter {
+      margin-top: 10px;
+    }
+
+    .district-filter select {
+      width: 100%;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(79, 195, 247, 0.5);
+      border-radius: 6px;
+      color: #eee;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .district-filter select option {
+      background: #1a1a2e;
+      color: #eee;
+    }
+
+    /* Toggle Switches */
+    .toggle-switch {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 10px 0;
+    }
+
+    .toggle-switch label {
+      font-size: 13px;
+      color: #aaa;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 24px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(255, 255, 255, 0.1);
+      transition: 0.4s;
+      border-radius: 24px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.4s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: #4fc3f7;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(26px);
+    }
+
+    /* Scrollbar styling */
+    .control-panel::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .control-panel::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 3px;
+    }
+
+    .control-panel::-webkit-scrollbar-thumb {
+      background: rgba(79, 195, 247, 0.5);
+      border-radius: 3px;
+    }
+
+    .control-panel::-webkit-scrollbar-thumb:hover {
+      background: rgba(79, 195, 247, 0.8);
+    }
+
+    /* Custom Popup */
+    .leaflet-popup-content-wrapper {
+      background: rgba(26, 26, 46, 0.95);
+      color: #eee;
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+    }
+
+    .leaflet-popup-tip {
+      background: rgba(26, 26, 46, 0.95);
+    }
+
+    .popup-title {
+      font-size: 16px;
+      font-weight: bold;
+      color: #4fc3f7;
+      margin-bottom: 10px;
+    }
+
+    .popup-info {
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .popup-info strong {
+      color: #4fc3f7;
+    }
+  </style>
+</head>
+<body>
+  <div class="usdma-header">
+    <div class="left">
+      <img class="logo" src="public/usdma-logo.png" alt="USDMA"/>
+      <div>
+        <div style="font-weight:700; text-transform:uppercase">GOVERNMENT OF UTTARAKHAND</div>
+        <div>UTTARAKHAND STATE DISASTER MANAGEMENT AUTHORITY</div>
+      </div>
+    </div>
+    <img class="emblem" src="public/india-emblem.gif" alt="India Emblem"/>
+  </div>
+  <div id="map"></div>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+    <div class="loading-text">Loading rainfall data...</div>
+  </div>
+
+  <!-- Statistics Panel -->
+  <div class="stats-panel" id="statsPanel">
+    <h2>📊 Rainfall Statistics</h2>
+    <div class="stat-item">
+      <span class="stat-label">Active Stations</span>
+      <span class="stat-value" id="statActiveStations">-</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Total Rainfall</span>
+      <span class="stat-value" id="statTotalRainfall">- mm</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Average Rainfall</span>
+      <span class="stat-value" id="statAvgRainfall">- mm</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Max Rainfall</span>
+      <span class="stat-value" id="statMaxRainfall">- mm</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Last Updated</span>
+      <span class="stat-value" id="statLastUpdate">-</span>
+    </div>
+  </div>
+
+  <!-- Control Panel -->
+  <div class="control-panel">
+    <h2>⚙️ Rainfall Heatmap Controls</h2>
+
+    <!-- Time Range Selection -->
+    <div class="control-section">
+      <h3>Time Range</h3>
+      <div class="time-range-buttons">
+        <button class="time-btn" data-range="1hr">1 Hour</button>
+        <button class="time-btn" data-range="6hr">6 Hours</button>
+        <button class="time-btn active" data-range="24hr">24 Hours</button>
+        <button class="time-btn" data-range="7days">7 Days</button>
+        <button class="time-btn" data-range="30days">30 Days</button>
+      </div>
+    </div>
+
+    <!-- Data Type Selection -->
+    <div class="control-section">
+      <h3>Data Type</h3>
+      <div class="data-type-selector">
+        <button class="data-type-btn active" data-type="hourly">Hourly</button>
+        <button class="data-type-btn" data-type="daily">Daily</button>
+      </div>
+    </div>
+
+    <!-- District Filter -->
+    <div class="control-section">
+      <h3>District Filter</h3>
+      <div class="district-filter">
+        <select id="districtSelect">
+          <option value="">All Districts</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Display Options -->
+    <div class="control-section">
+      <h3>Display Options</h3>
+      <div class="toggle-switch">
+        <label>Show Markers</label>
+        <label class="switch">
+          <input type="checkbox" id="toggleMarkers" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="toggle-switch">
+        <label>Show Heatmap</label>
+        <label class="switch">
+          <input type="checkbox" id="toggleHeatmap" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="toggle-switch">
+        <label>Auto Refresh (15m)</label>
+        <label class="switch">
+          <input type="checkbox" id="toggleAutoRefresh">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="control-section">
+      <h3>Actions</h3>
+      <div class="action-buttons">
+        <button class="action-btn btn-primary" id="refreshBtn">
+          🔄 Refresh Data
+        </button>
+        <button class="action-btn btn-success" id="exportCsvBtn">
+          📥 Export CSV
+        </button>
+        <button class="action-btn btn-info" id="viewStatsBtn">
+          📊 View Statistics
+        </button>
+        <button class="action-btn btn-warning" id="districtSummaryBtn">
+          🗺️ District Summary
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <h3>Rainfall Intensity</h3>
+    <div class="legend-item">
+      <div class="legend-color" style="background: #e0e0e0;"></div>
+      <span>None (0 mm)</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-color" style="background: #64b5f6;"></div>
+      <span>Light (0-2.5 mm)</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-color" style="background: #4caf50;"></div>
+      <span>Moderate (2.5-10 mm)</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-color" style="background: #ffeb3b;"></div>
+      <span>Heavy (10-50 mm)</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-color" style="background: #ff5722;"></div>
+      <span>Very Heavy (>50 mm)</span>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+  <script src="rainfall-heatmap.js"></script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monthly Crosstab | USDMA Weather Portal</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .header { background:#1aa5a5; color:#fff; padding:12px 18px; margin-bottom:30px; display:flex; justify-content:space-between; align-items:center; box-shadow:0 4px 6px rgba(0,0,0,0.1); border-radius:8px }
+    .header-left { display:flex; align-items:center; gap:12px }
+    .logo-img{ height:64px; width:auto; object-fit:contain }
+    .emblem-img{ height:70px; width:auto; object-fit:contain }
+    .header-right { text-align:right }
+    .header-right h2 { font-size: 1.5rem; margin-bottom: 5px; }
+    .header-right h3 { font-size: 1.1rem; font-weight: normal; opacity: 0.9; }
+    .header-right p { font-size: 0.9rem; opacity: 0.8; margin-top: 5px; }
+    .container { max-width: 1600px; margin: 0 auto; }
+    .page-title {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .page-title h1 { color: #1e3a8a; font-size: 1.8rem; }
+    .filters {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+    .filter-group label {
+      display: block;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 5px;
+    }
+    .filter-group select, .filter-group input {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid #e2e8f0;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+    .button-group { display: flex; gap: 10px; }
+    button {
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+      color: white;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(30, 58, 138, 0.3);
+    }
+    .btn-secondary {
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      color: white;
+    }
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(5, 150, 105, 0.3);
+    }
+    .data-table-container {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+    .data-table-container h2 { color: #1e3a8a; margin-bottom: 15px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    thead {
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+      color: white;
+      position: sticky;
+      top: 0;
+    }
+    th, td {
+      padding: 10px 8px;
+      text-align: center;
+      border: 1px solid #e2e8f0;
+      min-width: 60px;
+    }
+    th { font-weight: 600; cursor: pointer; }
+    th:hover { background: rgba(255, 255, 255, 0.1); }
+    tbody tr:hover { background: #f8fafc; }
+    th:first-child, td:first-child { text-align: left; min-width: 150px; }
+    th:nth-child(2), td:nth-child(2) { text-align: left; min-width: 120px; }
+    .chart-container {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .chart-container h2 { color: #1e3a8a; margin-bottom: 15px; }
+    .chart-box {
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      height: 360px;
+      overflow: hidden;
+      padding: 6px;
+      background: #fff;
+    }
+    .chart-box canvas { display: block; width: 100% !important; height: 100% !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-left">
+        <img class="logo-img" src="public/usdma-logo.png" alt="USDMA"/>
+        <div style="font-weight:600; font-size:18px; color:#e6f7f7">Monthly Crosstab</div>
+      </div>
+      <div class="header-right">
+        <h2 style="margin:0; text-transform:uppercase">GOVERNMENT OF UTTARAKHAND</h2>
+        <h3 style="margin:4px 0 0 0">UTTARAKHAND STATE DISASTER MANAGEMENT AUTHORITY</h3>
+      </div>
+      <img class="emblem-img" src="public/india-emblem.gif" alt="India Emblem"/>
+    </div>
+
+    <div class="page-title">
+      <h1>📅 Monthly Rainfall Cross Tabulation</h1>
+    </div>
+
+    <div class="filters">
+      <div class="filter-grid">
+        <div class="filter-group">
+          <label for="equipmentFilter">Equipment Type</label>
+          <select id="equipmentFilter">
+            <option value="">All Equipment</option>
+            <option value="AWS">AWS</option>
+            <option value="ARG">ARG</option>
+            <option value="ASG">ASG</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="districtFilter">District</label>
+          <select id="districtFilter">
+            <option value="">All Districts</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="monthFilter">Month</label>
+          <select id="monthFilter">
+            <option value="1">January</option>
+            <option value="2">February</option>
+            <option value="3">March</option>
+            <option value="4">April</option>
+            <option value="5">May</option>
+            <option value="6">June</option>
+            <option value="7">July</option>
+            <option value="8">August</option>
+            <option value="9">September</option>
+            <option value="10">October</option>
+            <option value="11">November</option>
+            <option value="12">December</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="yearFilter">Year</label>
+          <select id="yearFilter"></select>
+        </div>
+      </div>
+      <div class="button-group">
+        <button class="btn-primary" id="applyFilters">Apply Filters</button>
+        <button class="btn-secondary" id="downloadCSV">Download CSV</button>
+      </div>
+    </div>
+
+    <div class="data-table-container">
+      <h2>Station vs Date Rainfall Matrix (mm)</h2>
+      <table id="dataTable">
+        <thead id="tableHead">
+          <tr>
+            <th>Station</th>
+            <th>District</th>
+          </tr>
+        </thead>
+        <tbody id="dataBody">
+          <tr>
+            <td colspan="32" style="text-align: center; padding: 40px;">
+              Apply filters to view monthly crosstab data
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="chart-container">
+      <h2>Monthly Rainfall Trends</h2>
+      <div class="chart-box">
+        <canvas id="chart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script type="module" src="/monthly-crosstab.js"></script>
+</body>
+</html>

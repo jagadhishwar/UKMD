@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alerts Configuration | USDMA</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f3f6ff; margin: 0; padding: 0; }
+    .banner { background:#1aa5a5; color:#fff; padding:12px 18px; display:flex; align-items:center; justify-content:space-between }
+    .banner .left{ display:flex; align-items:center; gap:12px }
+    .banner img.logo{ height:54px }
+    .banner img.emblem{ height:60px }
+    .header { padding: 20px; }
+    .container { max-width: 900px; margin: 0 auto; }
+    .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; }
+    input { width: 100%; padding: 10px; border: 2px solid #e2e8f0; border-radius: 6px; }
+    button { padding: 12px 20px; border: none; border-radius: 6px; background: #1e3a8a; color: white; font-weight: 600; cursor: pointer; }
+    button:hover { background: #3b82f6; }
+    .row { margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <div class="left">
+      <img class="logo" src="public/usdma-logo.png" alt="USDMA"/>
+      <div>
+        <div style="font-weight:700; text-transform:uppercase">GOVERNMENT OF UTTARAKHAND</div>
+        <div>UTTARAKHAND STATE DISASTER MANAGEMENT AUTHORITY</div>
+      </div>
+    </div>
+    <img class="emblem" src="public/india-emblem.gif" alt="India Emblem"/>
+  </div>
+  <div class="container">
+    <div class="header">
+      <h1>Alerts Configuration</h1>
+      <p>Set thresholds and recipients for automated alerts.</p>
+    </div>
+
+    <div class="card">
+      <h2>Thresholds</h2>
+      <div class="grid">
+        <div>
+          <label for="battery">Battery (V) below</label>
+          <input type="number" step="0.1" id="battery" />
+        </div>
+        <div>
+          <label for="rainfall">Rainfall (mm) above</label>
+          <input type="number" step="0.1" id="rainfall" />
+        </div>
+        <div>
+          <label for="staleHours">Stale Hours greater than</label>
+          <input type="number" step="1" id="staleHours" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Recipients</h2>
+      <div class="row">
+        <label for="phones">Phones (comma-separated)</label>
+        <input id="phones" placeholder="e.g., +91999..., +91888..." />
+      </div>
+      <div class="row">
+        <label for="emails">Emails (comma-separated)</label>
+        <input id="emails" placeholder="e.g., ops@usdma.in, duty@usdma.in" />
+      </div>
+    </div>
+
+    <div class="card">
+      <button id="saveBtn">Save Settings</button>
+    </div>
+  </div>
+
+  <script type="module" src="/alerts-config.js"></script>
+</body>
+</html>
