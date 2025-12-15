@@ -51,15 +51,25 @@ async function loadHeatmapData() {
   
   try {
     const district = document.getElementById('districtSelect').value;
-    const url = `${API_BASE}/rainfall/heatmap?timeRange=${currentTimeRange}&dataType=${currentDataType}${district ? '&district=' + district : ''}`;
+    const url = `${API_BASE}/rainfall/heatmap?timeRange=${currentTimeRange}&dataType=${currentDataType}${district ? '&district=' + encodeURIComponent(district) : ''}`;
     
-    console.log(`📡 Loading heatmap data: ${url}`);
+    console.log(`📡 LOADING HEATMAP DATA:`);
+    console.log(`   URL: ${url}`);
+    console.log(`   Time Range: ${currentTimeRange}`);
+    console.log(`   District: "${district}"`);
+    console.log(`   Data Type: ${currentDataType}`);
     
     const response = await fetch(url);
     const result = await response.json();
     
     currentData = result.data || [];
-    console.log(`✅ Loaded ${currentData.length} stations`);
+    console.log(`✅ API Response:`);
+    console.log(`   Total Stations: ${currentData.length}`);
+    console.log(`   Time Range: ${result.timeRange}`);
+    console.log(`   District Filter: ${result.district}`);
+    if (currentData.length > 0) {
+      console.log(`   Sample: ${currentData[0].station_name} (${currentData[0].district})`);
+    }
     
     updateStatistics(result);
     renderHeatmap();
@@ -219,12 +229,16 @@ async function loadDistricts() {
     const districts = [...new Set(stations.map(s => s.district).filter(d => d))].sort();
     const select = document.getElementById('districtSelect');
     
+    console.log(`📍 Loaded ${districts.length} unique districts:`, districts);
+    
     districts.forEach(district => {
       const option = document.createElement('option');
       option.value = district;
       option.textContent = district;
       select.appendChild(option);
     });
+    
+    console.log(`✅ District dropdown populated with ${districts.length} options`);
   } catch (err) {
     console.error('❌ Error loading districts:', err);
   }
@@ -275,26 +289,35 @@ async function exportToCSV() {
 async function viewStatistics() {
   try {
     showLoading(true);
-    const response = await fetch(`${API_BASE}/rainfall/statistics?timeRange=${currentTimeRange}&groupBy=district`);
+    const url = `${API_BASE}/rainfall/statistics?timeRange=${currentTimeRange}&groupBy=district`;
+    console.log(`📊 Loading statistics from: ${url}`);
+    
+    const response = await fetch(url);
     const result = await response.json();
+    
+    console.log('Statistics API Response:', result);
     
     let statsHTML = `<div style="color: #eee; max-width: 600px;">`;
     statsHTML += `<h2 style="color: #4fc3f7; margin-bottom: 20px;">📊 Rainfall Statistics by District</h2>`;
     statsHTML += `<p><strong>Time Range:</strong> ${currentTimeRange}</p>`;
-    statsHTML += `<p><strong>Generated:</strong> ${new Date(result.generatedAt).toLocaleString()}</p>`;
+    statsHTML += `<p><strong>Generated:</strong> ${new Date().toLocaleString()}</p>`;
     statsHTML += `<hr style="border-color: rgba(255,255,255,0.2); margin: 20px 0;">`;
     
-    result.statistics.forEach(stat => {
-      statsHTML += `
-        <div style="margin-bottom: 20px; padding: 15px; background: rgba(79, 195, 247, 0.1); border-radius: 8px;">
-          <h3 style="color: #4fc3f7;">${stat.name}</h3>
-          <p><strong>Active Stations:</strong> ${stat.stationCount}</p>
-          <p><strong>Total Rainfall:</strong> ${stat.totalRainfall.toFixed(2)} mm</p>
-          <p><strong>Average Rainfall:</strong> ${stat.avgRainfall.toFixed(2)} mm</p>
-          <p><strong>Max Rainfall:</strong> ${stat.maxRainfall.toFixed(2)} mm</p>
-        </div>
-      `;
-    });
+    if (result.statistics && Array.isArray(result.statistics)) {
+      result.statistics.forEach(stat => {
+        statsHTML += `
+          <div style="margin-bottom: 20px; padding: 15px; background: rgba(79, 195, 247, 0.1); border-radius: 8px;">
+            <h3 style="color: #4fc3f7;">${stat.name}</h3>
+            <p><strong>Active Stations:</strong> ${stat.stationCount || 0}</p>
+            <p><strong>Total Rainfall:</strong> ${(stat.totalRainfall || 0).toFixed(2)} mm</p>
+            <p><strong>Average Rainfall:</strong> ${(stat.avgRainfall || 0).toFixed(2)} mm</p>
+            <p><strong>Max Rainfall:</strong> ${(stat.maxRainfall || 0).toFixed(2)} mm</p>
+          </div>
+        `;
+      });
+    } else {
+      statsHTML += `<p style="color: #ff6b6b;">No statistics data available for the selected time range.</p>`;
+    }
     
     statsHTML += `</div>`;
     
@@ -302,7 +325,7 @@ async function viewStatistics() {
     newWindow.document.write(`
       <html>
         <head>
-          <title>Rainfall Statistics</title>
+          <title>Rainfall Statistics - ${currentTimeRange}</title>
           <style>
             body { 
               font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
@@ -328,42 +351,54 @@ async function viewStatistics() {
 async function viewDistrictSummary() {
   try {
     showLoading(true);
-    const response = await fetch(`${API_BASE}/rainfall/district-summary?timeRange=${currentTimeRange}`);
+    const url = `${API_BASE}/rainfall/district-summary?timeRange=${currentTimeRange}`;
+    console.log(`📍 Loading district summary from: ${url}`);
+    
+    const response = await fetch(url);
     const result = await response.json();
+    
+    console.log('District Summary API Response:', result);
     
     let summaryHTML = `<div style="color: #eee; max-width: 800px;">`;
     summaryHTML += `<h2 style="color: #4fc3f7; margin-bottom: 20px;">🗺️ District Rainfall Summary</h2>`;
     summaryHTML += `<p><strong>Time Range:</strong> ${currentTimeRange}</p>`;
-    summaryHTML += `<p><strong>Total Districts:</strong> ${result.totalDistricts}</p>`;
+    summaryHTML += `<p><strong>Generated:</strong> ${new Date().toLocaleString()}</p>`;
+    summaryHTML += `<p><strong>Total Districts:</strong> ${result.totalDistricts || 0}</p>`;
     summaryHTML += `<hr style="border-color: rgba(255,255,255,0.2); margin: 20px 0;">`;
     
-    result.summary.forEach(district => {
-      summaryHTML += `
-        <div style="margin-bottom: 25px; padding: 20px; background: rgba(79, 195, 247, 0.1); border-radius: 8px;">
-          <h3 style="color: #4fc3f7; margin-bottom: 15px;">${district.district}</h3>
-          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
-            <div>
-              <p><strong>Active Stations:</strong> ${district.activeStations}</p>
-              <p><strong>Total Rainfall:</strong> ${district.totalRainfall.toFixed(2)} mm</p>
+    if (result.summary && Array.isArray(result.summary)) {
+      result.summary.forEach(district => {
+        summaryHTML += `
+          <div style="margin-bottom: 25px; padding: 20px; background: rgba(79, 195, 247, 0.1); border-radius: 8px;">
+            <h3 style="color: #4fc3f7; margin-bottom: 15px;">${district.district}</h3>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+              <div>
+                <p><strong>Active Stations:</strong> ${district.activeStations || 0}</p>
+                <p><strong>Total Rainfall:</strong> ${(district.totalRainfall || 0).toFixed(2)} mm</p>
+              </div>
+              <div>
+                <p><strong>Average Rainfall:</strong> ${(district.avgRainfall || 0).toFixed(2)} mm</p>
+                <p><strong>Max Rainfall:</strong> ${(district.maxRainfall || 0).toFixed(2)} mm</p>
+              </div>
             </div>
-            <div>
-              <p><strong>Average Rainfall:</strong> ${district.avgRainfall.toFixed(2)} mm</p>
-              <p><strong>Max Rainfall:</strong> ${district.maxRainfall.toFixed(2)} mm</p>
-            </div>
+            ${district.stations && district.stations.length > 0 ? `
+              <details style="margin-top: 15px;">
+                <summary style="cursor: pointer; color: #4fc3f7;">View Stations (${district.stations.length})</summary>
+                <div style="margin-top: 10px; padding-left: 20px;">
+                  ${district.stations.map(s => `
+                    <p style="margin: 5px 0;">
+                      ${s.name}: ${(s.avg_rainfall || 0).toFixed(2)} mm (max: ${(s.max_rainfall || 0).toFixed(2)} mm)
+                    </p>
+                  `).join('')}
+                </div>
+              </details>
+            ` : ''}
           </div>
-          <details style="margin-top: 15px;">
-            <summary style="cursor: pointer; color: #4fc3f7;">View Stations (${district.stations.length})</summary>
-            <div style="margin-top: 10px; padding-left: 20px;">
-              ${district.stations.map(s => `
-                <p style="margin: 5px 0;">
-                  ${s.name}: ${s.avg_rainfall.toFixed(2)} mm (max: ${s.max_rainfall.toFixed(2)} mm)
-                </p>
-              `).join('')}
-            </div>
-          </details>
-        </div>
-      `;
-    });
+        `;
+      });
+    } else {
+      summaryHTML += `<p style="color: #ff6b6b;">No district summary data available for the selected time range.</p>`;
+    }
     
     summaryHTML += `</div>`;
     
@@ -371,7 +406,7 @@ async function viewDistrictSummary() {
     newWindow.document.write(`
       <html>
         <head>
-          <title>District Rainfall Summary</title>
+          <title>District Rainfall Summary - ${currentTimeRange}</title>
           <style>
             body { 
               font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
@@ -445,6 +480,8 @@ window.onload = () => {
 
   // District filter
   document.getElementById('districtSelect').addEventListener('change', () => {
+    const selectedDistrict = document.getElementById('districtSelect').value;
+    console.log(`🔍 District changed to: "${selectedDistrict}"`);
     loadHeatmapData();
   });
 

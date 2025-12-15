@@ -10,7 +10,7 @@ import PDFDocument from "pdfkit";
 export async function getRainfallHeatmap(req, res) {
   try {
     console.log("[DEBUG] getRainfallHeatmap endpoint called");
-    const { timeRange = '24hr', dataType = 'hourly' } = req.query;
+    const { timeRange = '24hr', dataType = 'hourly', district = null } = req.query;
     
     // Calculate time window
     const timeWindows = {
@@ -22,7 +22,14 @@ export async function getRainfallHeatmap(req, res) {
     };
     
     const hoursBack = timeWindows[timeRange] || 24;
-    const metaList = getStationsList();
+    let metaList = getStationsList();
+    
+    // Filter by district if provided (case-insensitive)
+    if (district) {
+      metaList = metaList.filter(s => s.district && s.district.toLowerCase() === district.toLowerCase());
+      console.log(`🔍 Filtered to ${metaList.length} stations in district: ${district}`);
+    }
+    
     const heatmapData = [];
     
     console.log(`📊 Generating heatmap for last ${hoursBack} hours, dataType: ${dataType}`);
@@ -37,68 +44,72 @@ export async function getRainfallHeatmap(req, res) {
       return 'very_heavy';
     };
 
-    // Get column names from first valid table to determine rainfall column
-    let rainfallColumn = 'Rain_Hourly'; // default
-    for (const testStation of metaList.slice(0, 5)) {
-      if (!testStation.table_name) continue;
+    // Helper function to find the correct rainfall column for a station table
+    async function getRainfallColumn(tableName) {
       try {
-        const columns = await db.query(`SHOW COLUMNS FROM \`${testStation.table_name}\``);
+        const columns = await db.query(`SHOW COLUMNS FROM \`${tableName}\``);
         const columnNames = columns.map(c => c.Field);
-        console.log(`📋 Columns in ${testStation.table_name}:`, columnNames);
         
-        // Find rainfall column
-        if (columnNames.includes('Rain Hourly')) rainfallColumn = 'Rain Hourly';
-        else if (columnNames.includes('Rain_Hourly')) rainfallColumn = 'Rain_Hourly';
-        else if (columnNames.includes('Rain Dailiy')) rainfallColumn = 'Rain Dailiy';
-        else if (columnNames.includes('Rain_Daily')) rainfallColumn = 'Rain_Daily';
+        // Check for rainfall columns in order of preference
+        if (columnNames.includes('Rain_Hourly')) return 'Rain_Hourly';
+        if (columnNames.includes('Rain Hourly')) return 'Rain Hourly';
+        if (columnNames.includes('Rain_Daily')) return 'Rain_Daily';
+        if (columnNames.includes('Rain Dailiy')) return 'Rain Dailiy';
+        if (columnNames.includes('Rain Daily')) return 'Rain Daily';
         
-        console.log(`✅ Using rainfall column: "${rainfallColumn}"`);
-        break;
+        return null; // No rainfall column found
       } catch (err) {
-        continue;
+        return null; // Table doesn't exist or other error
       }
     }
 
+    // Process each station
     for (const station of metaList) {
       if (!station.latitude || !station.longitude || !station.table_name) continue;
 
-      try {
-        
-        // Query rainfall data within time window
-        const query = `
-          SELECT 
-            AVG(CAST(\`${rainfallColumn}\` AS DECIMAL(10,2))) as avg_rainfall,
-            MAX(CAST(\`${rainfallColumn}\` AS DECIMAL(10,2))) as max_rainfall,
-            MIN(CAST(\`${rainfallColumn}\` AS DECIMAL(10,2))) as min_rainfall,
-            COUNT(*) as data_points,
-            MAX(ReportingTime) as last_report
-          FROM \`${station.table_name}\`
-          WHERE ReportingTime >= DATE_SUB(NOW(), INTERVAL ${hoursBack} HOUR)
-            AND \`${rainfallColumn}\` IS NOT NULL
-            AND \`${rainfallColumn}\` != ''
-            AND CAST(\`${rainfallColumn}\` AS DECIMAL(10,2)) >= 0
-        `;
+      // Try different rainfall column names
+      const rainColumns = ['Rain_Hourly', 'Rain Hourly', 'Rain_Daily', 'Rain Dailiy', 'Rain Daily'];
+      
+      for (const rainfallColumn of rainColumns) {
+        try {
+          // Query rainfall data within time window
+          const query = `
+            SELECT 
+              AVG(CAST(\`${rainfallColumn}\` AS DECIMAL(10,2))) as avg_rainfall,
+              MAX(CAST(\`${rainfallColumn}\` AS DECIMAL(10,2))) as max_rainfall,
+              MIN(CAST(\`${rainfallColumn}\` AS DECIMAL(10,2))) as min_rainfall,
+              COUNT(*) as data_points,
+              MAX(ReportingTime) as last_report
+            FROM \`${station.table_name}\`
+            WHERE ReportingTime >= DATE_SUB(NOW(), INTERVAL ${hoursBack} HOUR)
+              AND \`${rainfallColumn}\` IS NOT NULL
+              AND \`${rainfallColumn}\` != ''
+              AND CAST(\`${rainfallColumn}\` AS DECIMAL(10,2)) >= 0
+          `;
 
-        const result = await db.query(query);
-        
-        if (result.length > 0 && result[0].avg_rainfall !== null) {
-          heatmapData.push({
-            station_name: station.station_name,
-            table_name: station.table_name,
-            latitude: parseFloat(station.latitude),
-            longitude: parseFloat(station.longitude),
-            district: station.district,
-            type: station.type,
-            avg_rainfall: parseFloat(result[0].avg_rainfall) || 0,
-            max_rainfall: parseFloat(result[0].max_rainfall) || 0,
-            min_rainfall: parseFloat(result[0].min_rainfall) || 0,
-            data_points: result[0].data_points,
-            last_report: result[0].last_report,
-            intensity: calculateIntensity(parseFloat(result[0].avg_rainfall))
-          });
+          const result = await db.query(query);
+          
+          if (result.length > 0 && result[0].avg_rainfall !== null) {
+            heatmapData.push({
+              station_name: station.station_name,
+              table_name: station.table_name,
+              latitude: parseFloat(station.latitude),
+              longitude: parseFloat(station.longitude),
+              district: station.district,
+              type: station.type,
+              avg_rainfall: parseFloat(result[0].avg_rainfall) || 0,
+              max_rainfall: parseFloat(result[0].max_rainfall) || 0,
+              min_rainfall: parseFloat(result[0].min_rainfall) || 0,
+              data_points: result[0].data_points,
+              last_report: result[0].last_report,
+              intensity: calculateIntensity(parseFloat(result[0].avg_rainfall))
+            });
+            break; // Success with this column, move to next station
+          }
+        } catch (err) {
+          // This column doesn't exist, try next one
+          continue;
         }
-      } catch (err) {
-        console.warn(`⚠️ Error processing ${station.table_name}: ${err.message}`);
       }
     }
 
@@ -107,6 +118,7 @@ export async function getRainfallHeatmap(req, res) {
     res.json({
       timeRange,
       dataType,
+      district: district || 'All',
       generatedAt: new Date().toISOString(),
       totalStations: heatmapData.length,
       data: heatmapData
@@ -472,21 +484,18 @@ export async function getDailyClosing(req, res) {
     if (filteredStations.length === 0) {
       return res.json({ total_rainfall: 0, avg_rainfall: 0, max_rainfall: 0, min_rainfall: 0, data_points: 0 });
     }
-    
-    const targetStation = filteredStations[0];
+
     const targetDate = date || new Date().toISOString().split('T')[0];
-    
-    // Get column names from first valid table to determine rainfall column
-    let rainfallColumn = 'Rain Hourly';
-    try {
-      const columns = await db.query(`SHOW COLUMNS FROM \`${targetStation.table_name}\``);
-      const columnNames = columns.map(c => c.Field);
-      if (columnNames.includes('Rain Hourly')) rainfallColumn = 'Rain Hourly';
-      else if (columnNames.includes('Rain_Hourly')) rainfallColumn = 'Rain_Hourly';
-    } catch (err) {
-      console.warn('Could not determine rainfall column:', err.message);
+
+    // If station is not specified, aggregate across all filtered stations (no single-station default like Dewal)
+    if (!station) {
+      const aggregated = await aggregateDailyClosing(filteredStations, targetDate, equipment, district);
+      return res.json(aggregated);
     }
-    
+
+    // Explicit station: pick best matching table and return its stats
+    const { station: targetStation, rainfallColumn } = await pickBestStation(filteredStations, targetDate);
+
     // Get aggregate statistics
     const statsQuery = `
       SELECT 
@@ -502,9 +511,9 @@ export async function getDailyClosing(req, res) {
         AND \`${rainfallColumn}\` != ''
         AND CAST(\`${rainfallColumn}\` AS DECIMAL(10,2)) >= 0
     `;
-    
+
     const statsResult = await db.query(statsQuery, [targetDate]);
-    
+
     // Get hourly breakdown for chart
     const hourlyQuery = `
       SELECT 
@@ -519,9 +528,9 @@ export async function getDailyClosing(req, res) {
       GROUP BY HOUR(ReportingTime)
       ORDER BY hour
     `;
-    
+
     const hourlyResult = await db.query(hourlyQuery, [targetDate]);
-    
+
     // Format hourly data with all 24 hours (fill missing with 0)
     const hourlyData = Array.from({ length: 24 }, (_, i) => {
       const hourData = hourlyResult.find(h => h.hour === i);
@@ -531,7 +540,7 @@ export async function getDailyClosing(req, res) {
         readings: hourData ? hourData.readings : 0
       };
     });
-    
+
     // Calculate rainfall intensity classification (IMD standards)
     const totalRainfall = parseFloat(statsResult[0].total_rainfall) || 0;
     let intensity = 'No Rain';
@@ -560,6 +569,69 @@ export async function getDailyClosing(req, res) {
     });
   } catch (err) {
     console.error("❌ Daily closing error:", err);
+    res.status(500).json({ error: err.message });
+  }
+}
+
+// Top 10 stations by daily closing (default: previous day, closed at 20:00 IST)
+export async function getDailyClosingTop(req, res) {
+  try {
+    const { equipment, district, date } = req.query;
+    let stations = getStationsList();
+
+    if (equipment) stations = stations.filter(s => s.type === equipment);
+    if (district) stations = stations.filter(s => s.district && s.district.toLowerCase() === district.toLowerCase());
+
+    const targetDate = date || getISTDateString(-1); // previous day by default
+    const rows = [];
+
+    for (const st of stations) {
+      if (!st.table_name) continue;
+      const rainfallColumn = await detectRainColumn(st.table_name);
+      if (!rainfallColumn) continue;
+
+      const query = `
+        SELECT 
+          SUM(CAST(\`${rainfallColumn}\` AS DECIMAL(10,2))) as total_rainfall,
+          COUNT(*) as data_points
+        FROM \`${st.table_name}\`
+        WHERE DATE(ReportingTime) = ?
+          AND \`${rainfallColumn}\` IS NOT NULL
+          AND \`${rainfallColumn}\` != ''
+          AND CAST(\`${rainfallColumn}\` AS DECIMAL(10,2)) >= 0
+      `;
+
+      try {
+        const result = await db.query(query, [targetDate]);
+        const total = parseFloat(result[0].total_rainfall) || 0;
+        const peak = await getPeakRainfall(st.table_name, rainfallColumn, targetDate);
+        rows.push({
+          station_name: st.station_name,
+          table_name: st.table_name,
+          district: st.district,
+          type: st.type,
+          latitude: st.latitude,
+          longitude: st.longitude,
+          total_rainfall: total,
+          max_rainfall: peak.max_rainfall,
+          max_time: peak.max_time,
+          data_points: result[0].data_points || 0
+        });
+      } catch (err) {
+        continue;
+      }
+    }
+
+    const top10 = rows.sort((a, b) => (b.total_rainfall || 0) - (a.total_rainfall || 0)).slice(0, 10);
+
+    res.json({
+      date: targetDate,
+      closedAt: '20:00 IST',
+      totalStationsConsidered: rows.length,
+      top10
+    });
+  } catch (err) {
+    console.error("❌ Daily closing top10 error:", err);
     res.status(500).json({ error: err.message });
   }
 }
@@ -598,10 +670,9 @@ async function getDailyClosingData(params) {
   if (district) filteredStations = filteredStations.filter(s => s.district === district);
   if (station) filteredStations = filteredStations.filter(s => s.table_name === station);
   
-  const targetStation = filteredStations[0];
   const targetDate = date || new Date().toISOString().split('T')[0];
-  
-  let rainfallColumn = 'Rain Hourly';
+  const { station: targetStation, rainfallColumn } = await pickBestStation(filteredStations, targetDate);
+
   const query = `
     SELECT 
       SUM(CAST(\`${rainfallColumn}\` AS DECIMAL(10,2))) as total_rainfall,
@@ -626,6 +697,194 @@ async function getDailyClosingData(params) {
     min_rainfall: parseFloat(result[0].min_rainfall) || 0,
     data_points: result[0].data_points || 0
   };
+}
+
+async function aggregateDailyClosing(stations, targetDate, equipment, district) {
+  let total = 0;
+  let dataPoints = 0;
+  let maxRain = 0;
+  let minRain = Infinity;
+  let lastUpdated = null;
+  const hourlyTotals = Array.from({ length: 24 }, () => ({ rainfall: 0, readings: 0 }));
+
+  for (const st of stations) {
+    if (!st.table_name) continue;
+    const rainfallColumn = await detectRainColumn(st.table_name);
+    if (!rainfallColumn) continue;
+
+    const statsQuery = `
+      SELECT 
+        SUM(CAST(\`${rainfallColumn}\` AS DECIMAL(10,2))) as total_rainfall,
+        AVG(CAST(\`${rainfallColumn}\` AS DECIMAL(10,2))) as avg_rainfall,
+        MAX(CAST(\`${rainfallColumn}\` AS DECIMAL(10,2))) as max_rainfall,
+        MIN(CAST(\`${rainfallColumn}\` AS DECIMAL(10,2))) as min_rainfall,
+        COUNT(*) as data_points,
+        MAX(ReportingTime) as last_updated
+      FROM \`${st.table_name}\`
+      WHERE DATE(ReportingTime) = ?
+        AND \`${rainfallColumn}\` IS NOT NULL
+        AND \`${rainfallColumn}\` != ''
+        AND CAST(\`${rainfallColumn}\` AS DECIMAL(10,2)) >= 0
+    `;
+
+    try {
+      const stats = await db.query(statsQuery, [targetDate]);
+      const stationTotal = parseFloat(stats[0].total_rainfall) || 0;
+      const stationMax = parseFloat(stats[0].max_rainfall) || 0;
+      const stationMin = stats[0].min_rainfall !== null ? parseFloat(stats[0].min_rainfall) : Infinity;
+      const stationPoints = stats[0].data_points || 0;
+      const stationLast = stats[0].last_updated;
+
+      total += stationTotal;
+      dataPoints += stationPoints;
+      maxRain = Math.max(maxRain, stationMax);
+      if (stationMin !== Infinity) minRain = Math.min(minRain, stationMin);
+      if (stationLast && (!lastUpdated || new Date(stationLast) > new Date(lastUpdated))) {
+        lastUpdated = stationLast;
+      }
+
+      const hourlyQuery = `
+        SELECT 
+          HOUR(ReportingTime) as hour,
+          SUM(CAST(\`${rainfallColumn}\` AS DECIMAL(10,2))) as rainfall,
+          COUNT(*) as readings
+        FROM \`${st.table_name}\`
+        WHERE DATE(ReportingTime) = ?
+          AND \`${rainfallColumn}\` IS NOT NULL
+          AND \`${rainfallColumn}\` != ''
+          AND CAST(\`${rainfallColumn}\` AS DECIMAL(10,2)) >= 0
+        GROUP BY HOUR(ReportingTime)
+        ORDER BY hour
+      `;
+
+      const hourlyResult = await db.query(hourlyQuery, [targetDate]);
+      hourlyResult.forEach(hr => {
+        const hourIdx = hr.hour;
+        hourlyTotals[hourIdx].rainfall += parseFloat(hr.rainfall) || 0;
+        hourlyTotals[hourIdx].readings += hr.readings || 0;
+      });
+    } catch (err) {
+      continue;
+    }
+  }
+
+  const hourly_data = hourlyTotals.map((h, i) => ({ hour: i, rainfall: h.rainfall, readings: h.readings }));
+  const avgRainfall = dataPoints > 0 ? total / dataPoints : 0;
+  const minRainfall = minRain === Infinity ? 0 : minRain;
+
+  let intensity = 'No Rain';
+  if (total > 0 && total < 2.5) intensity = 'Very Light';
+  else if (total >= 2.5 && total < 15.5) intensity = 'Light';
+  else if (total >= 15.5 && total < 64.5) intensity = 'Moderate';
+  else if (total >= 64.5 && total < 115.5) intensity = 'Heavy';
+  else if (total >= 115.5 && total < 204.4) intensity = 'Very Heavy';
+  else if (total >= 204.4) intensity = 'Extremely Heavy';
+
+  return {
+    station_name: 'All Stations',
+    latitude: null,
+    longitude: null,
+    district: district || 'All',
+    type: equipment || 'All',
+    total_rainfall: total,
+    avg_rainfall: avgRainfall,
+    max_rainfall: maxRain,
+    min_rainfall: minRainfall,
+    data_points: dataPoints,
+    last_updated: lastUpdated,
+    intensity,
+    date: targetDate,
+    hourly_data
+  };
+}
+
+async function pickBestStation(stations, targetDate) {
+  let best = null;
+
+  for (const station of stations) {
+    if (!station.table_name) continue;
+    const rainfallColumn = await detectRainColumn(station.table_name);
+    if (!rainfallColumn) continue;
+
+    const query = `
+      SELECT 
+        SUM(CAST(\`${rainfallColumn}\` AS DECIMAL(10,2))) as total_rainfall,
+        COUNT(*) as data_points
+      FROM \`${station.table_name}\`
+      WHERE DATE(ReportingTime) = ?
+        AND \`${rainfallColumn}\` IS NOT NULL
+        AND \`${rainfallColumn}\` != ''
+        AND CAST(\`${rainfallColumn}\` AS DECIMAL(10,2)) >= 0
+    `;
+
+    try {
+      const result = await db.query(query, [targetDate]);
+      const total = parseFloat(result[0].total_rainfall) || 0;
+      const points = result[0].data_points || 0;
+      if (!best || total > best.total || (total === best.total && points > best.points)) {
+        best = { station, rainfallColumn, total, points };
+      }
+    } catch (err) {
+      continue;
+    }
+  }
+
+  // If all stations failed, default to first with detected column
+  if (!best) {
+    const fallbackStation = stations[0];
+    const rainfallColumn = await detectRainColumn(fallbackStation.table_name) || 'Rain Hourly';
+    best = { station: fallbackStation, rainfallColumn, total: 0, points: 0 };
+  }
+
+  return best;
+}
+
+async function detectRainColumn(tableName) {
+  try {
+    const columns = await db.query(`SHOW COLUMNS FROM \`${tableName}\``);
+    const columnNames = columns.map(c => c.Field);
+    if (columnNames.includes('Rain Hourly')) return 'Rain Hourly';
+    if (columnNames.includes('Rain_Hourly')) return 'Rain_Hourly';
+    if (columnNames.includes('Rain_Daily')) return 'Rain_Daily';
+    if (columnNames.includes('Rain Dailiy')) return 'Rain Dailiy';
+    if (columnNames.includes('Rain Daily')) return 'Rain Daily';
+    return null;
+  } catch (err) {
+    return null;
+  }
+}
+
+function getISTDateString(offsetDays = 0) {
+  const tzOffsetMs = 5.5 * 60 * 60 * 1000;
+  const targetMs = Date.now() + tzOffsetMs + offsetDays * 24 * 60 * 60 * 1000;
+  const d = new Date(targetMs);
+  const y = d.getUTCFullYear();
+  const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+  const day = String(d.getUTCDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+async function getPeakRainfall(tableName, rainfallColumn, targetDate) {
+  const peakQuery = `
+    SELECT 
+      CAST(\`${rainfallColumn}\` AS DECIMAL(10,2)) as val,
+      ReportingTime as ts
+    FROM \`${tableName}\`
+    WHERE DATE(ReportingTime) = ?
+      AND \`${rainfallColumn}\` IS NOT NULL
+      AND \`${rainfallColumn}\` != ''
+      AND CAST(\`${rainfallColumn}\` AS DECIMAL(10,2)) >= 0
+    ORDER BY CAST(\`${rainfallColumn}\` AS DECIMAL(10,2)) DESC
+    LIMIT 1
+  `;
+
+  try {
+    const result = await db.query(peakQuery, [targetDate]);
+    if (result.length === 0) return { max_rainfall: 0, max_time: null };
+    return { max_rainfall: parseFloat(result[0].val) || 0, max_time: result[0].ts };
+  } catch (err) {
+    return { max_rainfall: 0, max_time: null };
+  }
 }
 
 /**
@@ -661,9 +920,10 @@ export async function getFifteenMinData(req, res) {
     
     // Get alert thresholds
     const alertsConfig = loadAlertsConfig();
-    const rainfallThreshold = alertsConfig?.thresholds?.rainfall || 80;
-    const staleHours = alertsConfig?.thresholds?.staleHours || 3;
-    const batteryThreshold = alertsConfig?.thresholds?.battery || 11.5;
+    // Use nullish coalescing so zero values remain valid
+    const rainfallThreshold = alertsConfig?.thresholds?.rainfall ?? 80;
+    const staleHours = alertsConfig?.thresholds?.staleHours ?? 3;
+    const batteryThreshold = alertsConfig?.thresholds?.battery ?? 11.5;
     
     // Detect column names dynamically for this station
     let rainfallColumn = 'Rain Hourly';

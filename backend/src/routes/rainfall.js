@@ -7,6 +7,7 @@ import {
   exportRainfallData,
   getDistrictRainfallSummary,
   getDailyClosing,
+  getDailyClosingTop,
   exportDailyCSV,
   getFifteenMinData,
   exportFifteenMinCSV,
@@ -39,6 +40,7 @@ router.get("/district-summary", getDistrictRainfallSummary);
 
 // Daily closing of rainfall data
 router.get("/daily-closing", getDailyClosing);
+router.get("/daily-closing-top", getDailyClosingTop);
 router.get("/export-daily", exportDailyCSV);
 
 // 15-minute data for chosen station

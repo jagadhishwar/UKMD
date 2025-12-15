@@ -1,8 +1,8 @@
 {
   "thresholds": {
     "battery": 10.5,
-    "rainfall": 300,
-    "staleHours": 1
+    "rainfall": 30,
+    "staleHours": 30
   },
   "recipients": {
     "phones": [

@@ -1,0 +1,70 @@
+Station Name,Table Name,District,Type,Last Reporting Time,Hours Since
+Badrinath,badrinath,CHAMOLI,AWS,2025-04-01T23:50:44.320Z,6175.8
+Lakhamandal,lakhamandal,DEHRADUN,AWS,2025-06-27T12:06:10.762Z,4099.54
+Mussoorie,mussoorie,DEHRADUN,AWS,2025-11-19T05:34:09.735Z,626.08
+Nagthat,nagthat,DEHRADUN,AWS,2025-11-04T09:48:14.801Z,981.84
+Sahaspur,sahaspur,DEHRADUN,AWS,2025-11-06T21:52:40.667Z,921.77
+JCTI,jankichatti,UTTARKASHI,AWS,2025-11-03T11:36:57.372Z,1004.03
+Devidhura,devidhura,CHAMPAWAT,AWS,2025-12-11T17:25:08.104Z,86.23
+Chalthi,chalthi,CHAMPAWAT,AWS,2025-12-11T01:30:46.444Z,102.13
+Tanakpuer,tanakpuer,CHAMPAWAT,AWS,2025-12-11T01:15:27.009Z,102.39
+Lohaaghat,lohaghaat,CHAMPAWAT,AWS,2025-11-21T19:15:56.622Z,564.38
+NATL,naintal,NAINITAL,AWS,2025-12-11T04:23:09.947Z,99.26
+HDWR,haridwar,HARIDWAR,AWS,2025-11-06T09:33:27.797Z,934.09
+Jainti,jainti,ALMORA,AWS,2025-11-28T11:52:27.770Z,403.77
+Almora,almora,ALMORA,AWS,2025-11-28T11:52:31.192Z,403.77
+Bhadrinath,badrinath,CHAMOLI,ASG,2025-04-01T23:50:44.320Z,6175.8
+JCTI,jankichatti,UTTARKASHI,ASG,2025-11-03T11:36:57.372Z,1004.03
+Lohaghaat,lohaghaat,CHAMPAWAT,ASG,2025-11-21T19:15:56.622Z,564.38
+Chakraataa,chakraataa,DEHRADUN,ASG,2025-11-03T12:38:43.163Z,1003
+Banbasa,banbasa,CHAMPAWAT,ARG,2025-12-11T01:19:50.314Z,102.32
+Bastiia,bastiia,CHAMPAWAT,ARG,2025-04-01T23:50:51.522Z,6175.8
+Mana,mana,CHAMOLI,ARG,2025-04-01T23:50:46.523Z,6175.8
+Chandi Devi,chandi devi,HARIDWAR,ARG,2019-05-25T11:08:22.715Z,57500.51
+Bhagwanpur,bhagwanpur,HARIDWAR,ARG,2025-11-06T16:19:05.039Z,927.33
+Haridwar,haridwar,HARIDWAR,ARG,2025-11-06T09:33:27.797Z,934.09
+Masi,almora,ALMORA,ARG,2025-11-28T11:52:31.192Z,403.77
+Banbasa,Banbasa,Champaawat,ARG,2025-12-11T01:19:50.314Z,102.32
+Lohaghaat,Lohaghaat,Champaawat,ASG,2025-11-21T19:15:56.622Z,564.38
+Chalthi,Chalthi,Champaawat,AWS,2025-12-11T01:30:46.444Z,102.13
+Devidhura,Devidhura,Champaawat,AWS,2025-12-11T17:25:08.104Z,86.23
+Lohaaghat,Lohaaghat,Champaawat,AWS,2025-12-11T16:57:37.996Z,86.69
+Tanakpuer,Tanakpuer,Champaawat,AWS,2025-12-11T01:15:27.009Z,102.39
+Chorgallia,Chorgallia,Naintal,ARG,2025-12-10T14:50:35.248Z,112.8
+Mukteshwar,Mukteshwar,Naintal,ASG,2025-12-10T16:08:49.848Z,111.5
+Kaladhungi,Kaladhungi,Naintal,AWS,2025-12-10T13:30:04.212Z,114.15
+Naintal,Naintal,Naintal,AWS,2025-12-11T04:23:09.947Z,99.26
+Pati,Pati,Naintal,AWS,2025-12-11T02:31:47.875Z,101.12
+Ramnagar,Ramnagar,Naintal,AWS,2025-12-10T21:18:01.062Z,106.35
+Bhaarsar,Bhaarsar,Pauri,ASG,2025-10-28T17:06:26.868Z,1142.54
+Thailisain,Thailisain,Pauri,AWS,2025-11-04T22:12:42.505Z,969.44
+Berinag,Berinag,Pithoragarh,ARG,2025-12-11T02:22:34.584Z,101.27
+Jhulaghat,Jhulaghat,Pithoragarh,ARG,2025-12-11T05:26:55.179Z,98.2
+Pithoragarh-Thal,Pithoragarh-Thal,Pithoragarh,ARG,2025-12-12T18:05:07.232Z,61.56
+Didihat,Didihat,Pithoragarh,AWS,2025-11-21T13:28:42.133Z,570.17
+Jauljibi,Jauljibi,Pithoragarh,AWS,2025-12-11T06:24:54.484Z,97.23
+Kanalichhina,Kanalichhina,Pithoragarh,AWS,2025-12-11T04:41:27.877Z,98.96
+Chopta,Chopta,Rudra,ASG,2025-11-03T12:04:04.683Z,1003.58
+Kedarmath,Kedarmath,Rudra,ASG,2019-10-29T02:56:53.650Z,53740.7
+Dugalbitta,Dugalbitta,Rudra,AWS,2025-04-04T12:03:24.846Z,6115.59
+Jakholi,Jakholi,Rudra,AWS,2025-12-13T10:00:10.896Z,45.64
+Kedarnath,Kedarnath,Rudra,AWS,2025-11-05T16:56:04.167Z,950.71
+Mukhim,Mukhim,Tehrie,AWS,2025-12-10T12:58:36.037Z,114.67
+Gadarpur,Gadarpur,Udam Singh Nagar,ARG,2025-12-11T07:10:12.690Z,96.48
+Gularbhoj,Gularbhoj,Udam Singh Nagar,ARG,2025-12-11T21:52:09.442Z,81.78
+Kichha,Kichha,Udam Singh Nagar,ARG,2025-12-11T07:13:52.285Z,96.42
+Bajpur,Bajpur,Udam Singh Nagar,AWS,2025-12-11T05:27:03.915Z,98.2
+Kashipur,Kashipur,Udam Singh Nagar,AWS,2025-12-11T05:58:16.196Z,97.68
+Rudrapur,Rudrapur,Udam Singh Nagar,AWS,2025-12-11T08:23:04.691Z,95.26
+Haarsil,Haarsil,Uttarkashi,ASG,2020-02-26T03:36:22.991Z,50860.04
+Jankchati,Jankchati,Uttarkashi,ASG,2020-02-26T03:36:21.901Z,50860.04
+Chinyalisaur,Chinyalisaur,Uttarkashi,AWS,2025-12-10T17:14:01.579Z,110.41
+Dunda,Dunda,Uttarkashi,AWS,2025-11-28T17:45:26.295Z,397.89
+Jankichatti,Jankichatti,Uttarkashi,AWS,2025-11-03T11:36:57.372Z,1004.03
+Bastiia,Bastiia,Champawaat,ARG,2025-04-01T23:50:51.522Z,6175.8
+Dugtu,Dugtu,Pithoragarh,AWS,2025-04-01T23:50:52.474Z,6175.8
+Gunji,Gunji,Pithoragarh,AWS,2025-11-06T13:48:09.865Z,929.84
+Gangotri,Gangotri,Uttarkashi,ASG,2020-01-06T09:00:06.623Z,52078.65
+Gangothri,Gangothri,Uttarkashi,AWS,2019-09-09T02:58:00.000Z,54940.68
+Naitwar,Naitwar,Uttarkashi,AWS,2025-04-01T23:49:05.527Z,6175.83
+Sankri,Sankri,Uttarkashi,AWS,2019-09-09T02:57:59.000Z,54940.68

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Closing of Rainfall Data - USDMA</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+      min-height: 100vh;
+    }
+    
+    /* USDMA Header */
+    .usdma-header { 
+      background: linear-gradient(135deg, #1aa5a5 0%, #0f7f7f 100%);
+      color: #fff; 
+      padding: 16px 24px; 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }    
+    
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    
+    .logo-img { height: 70px; width: auto; object-fit: contain; }
+    .emblem-img { height: 75px; width: auto; object-fit: contain; }
+    
+    .header-right {
+      text-align: right;
+    }
+    
+    .header-title { 
+      font-size: 24px; 
+      font-weight: 700; 
+      letter-spacing: 0.5px; 
+      text-transform: uppercase;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    .header-subtitle {
+      font-size: 16px;
+      margin: 6px 0 0 0;
+      font-weight: 500;
+      opacity: 0.95;
+    }
+    
+    .page-title { 
+      font-size: 20px; 
+      font-weight: 600; 
+      color: #e6f7f7;
+      letter-spacing: 0.3px;
+    }
+    
+    /* Main Container */
+    .container {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    
+    /* Filters Section */
+    .filters-section {
+      background: white;
+      padding: 24px;
+      margin-bottom: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+      border-left: 6px solid #1aa5a5;
+    }
+    
+    .filters-section h2 {
+      font-size: 18px;
+      color: #1f2937;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    
+    .filter-group label {
+      font-weight: 600;
+      font-size: 13px;
+      color: #374151;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .filter-group select, 
+    .filter-group input {
+      padding: 12px 14px;
+      border: 2px solid #e5e7eb;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      font-family: inherit;
+    }
+    
+    .filter-group select:focus, 
+    .filter-group input:focus {
+      outline: none;
+      border-color: #1aa5a5;
+      box-shadow: 0 0 0 3px rgba(26, 165, 165, 0.1);
+    }
+    
+    .filter-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    
+    button {
+      background: linear-gradient(135deg, #1aa5a5 0%, #0f7f7f 100%);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(26, 165, 165, 0.3);
+    }
+    
+    button:active {
+      transform: translateY(0);
+    }
+    
+    button.secondary {
+      background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+    }
+    
+    /* Stats Section */
+    .stats-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    
+    .stat-card {
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.07);
+      border-top: 4px solid #1aa5a5;
+      transition: all 0.3s ease;
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+    }
+    
+    .stat-card h3 {
+      font-size: 12px;
+      color: #6b7280;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 700;
+    }
+    
+    .stat-card .value {
+      font-size: 36px;
+      font-weight: 700;
+      color: #1aa5a5;
+      margin-bottom: 4px;
+    }
+    
+    .stat-card .unit {
+      font-size: 13px;
+      color: #9ca3af;
+      font-weight: 500;
+    }
+    
+    .stat-card.intensity {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      border-top-color: #059669;
+      color: white;
+    }
+    
+    .stat-card.intensity h3 {
+      color: rgba(255,255,255,0.9);
+    }
+    
+    .stat-card.intensity .value {
+      color: white;
+      font-size: 28px;
+    }
+    
+    .stat-card.intensity .unit {
+      color: rgba(255,255,255,0.8);
+    }
+    
+    /* Map Section */
+    .map-section {
+      background: white;
+      padding: 24px;
+      margin-bottom: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+      border-left: 6px solid #1aa5a5;
+    }
+    
+    .map-section h2 {
+      font-size: 18px;
+      color: #1f2937;
+      margin-bottom: 16px;
+    }
+    
+    #map {
+      height: 450px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid #e5e7eb;
+    }
+    
+    /* Chart Section */
+    .chart-section {
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+      border-left: 6px solid #1aa5a5;
+    }
+    
+    .chart-section h2 {
+      font-size: 18px;
+      color: #1f2937;
+      margin-bottom: 16px;
+    }
+    
+    .chart-box {
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 12px;
+      background: #fff;
+      position: relative;
+      min-height: 360px;
+    }
+    
+    #rainChart {
+      max-width: 100%;
+    }
+    
+    /* Table Section */
+    .table-section {
+      background: white;
+      padding: 24px;
+      margin-top: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+      border-left: 6px solid #1aa5a5;
+      overflow-x: auto;
+    }
+    
+    .table-section h2 {
+      font-size: 18px;
+      color: #1f2937;
+      margin-bottom: 16px;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    
+    table thead {
+      background: #f3f4f6;
+      border-bottom: 2px solid #1aa5a5;
+    }
+    
+    table th {
+      padding: 12px;
+      text-align: left;
+      font-weight: 700;
+      color: #1f2937;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    table td {
+      padding: 12px;
+      border-bottom: 1px solid #e5e7eb;
+      color: #374151;
+    }
+    
+    table tr:hover {
+      background: #f9fafb;
+    }
+    
+    .loading {
+      display: none;
+      text-align: center;
+      padding: 40px;
+      color: #1aa5a5;
+      font-weight: 600;
+    }
+    
+    .loading.active {
+      display: block;
+    }
+    
+    .spinner {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      border: 3px solid #e5e7eb;
+      border-top-color: #1aa5a5;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-right: 8px;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <!-- USDMA Header -->
+  <div class="usdma-header">
+    <div class="header-left">
+      <img class="logo-img" src="public/usdma-logo.png" alt="USDMA"/>
+      <div>
+        <div class="page-title">Daily Closing of Rainfall</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <h1 class="header-title">GOVERNMENT OF UTTARAKHAND</h1>
+      <h2 class="header-subtitle">UTTARAKHAND STATE DISASTER MANAGEMENT AUTHORITY</h2>
+    </div>
+    <img class="emblem-img" src="public/india-emblem.gif" alt="India Emblem"/>
+  </div>
+  
+  <!-- Main Container -->
+  <div class="container">
+    <!-- Filters Section -->
+    <div class="filters-section">
+      <h2>🔍 Filter Data</h2>
+      <div class="filters-grid">
+        <div class="filter-group">
+          <label>📅 Date</label>
+          <input type="date" id="dateFilter" />
+        </div>
+        <div class="filter-group">
+          <label>🏢 Equipment Type</label>
+          <select id="equipmentFilter">
+            <option value="">All Equipment</option>
+            <option value="AWS">AWS</option>
+            <option value="ARG">ARG</option>
+            <option value="ASG">ASG</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>📍 District</label>
+          <select id="districtFilter">
+            <option value="">All Districts</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>🏠 Station</label>
+          <select id="stationFilter">
+            <option value="">All Stations</option>
+          </select>
+        </div>
+      </div>
+      <div class="filter-actions">
+        <button id="applyFilters">🔄 Apply Filters & Refresh</button>
+        <button id="downloadCSV" class="secondary">📥 Download CSV</button>
+        <button id="resetFilters" class="secondary">↺ Reset All</button>
+      </div>
+    </div>
+    
+    <!-- Statistics Section -->
+    <div class="stats-section">
+      <div class="stat-card">
+        <h3>Total Rainfall</h3>
+        <div class="value" id="totalRain">--</div>
+        <div class="unit">mm</div>
+      </div>
+      <div class="stat-card">
+        <h3>Average Rainfall</h3>
+        <div class="value" id="avgRain">--</div>
+        <div class="unit">mm</div>
+      </div>
+      <div class="stat-card">
+        <h3>Maximum Rainfall</h3>
+        <div class="value" id="maxRain">--</div>
+        <div class="unit">mm</div>
+      </div>
+      <div class="stat-card">
+        <h3>Minimum Rainfall</h3>
+        <div class="value" id="minRain">--</div>
+        <div class="unit">mm</div>
+      </div>
+      <div class="stat-card">
+        <h3>Active Stations</h3>
+        <div class="value" id="dataPoints">--</div>
+        <div class="unit">records</div>
+      </div>
+      <div class="stat-card intensity">
+        <h3>Rainfall Intensity</h3>
+        <div class="value" id="intensity">--</div>
+      </div>
+    </div>
+    
+    <!-- Map Section -->
+    <div class="map-section">
+      <h2>🗺️ Station Location</h2>
+      <div id="map"></div>
+    </div>
+    
+    <!-- Chart Section -->
+    <div class="chart-section">
+      <h2>📊 Hourly Rainfall Trend</h2>
+      <div class="chart-box">
+        <canvas id="rainChart"></canvas>
+      </div>
+    </div>
+    
+    <!-- Data Table Section -->
+    <div class="table-section">
+      <h2>📋 Hourly Data Details</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Hour</th>
+            <th>Rainfall (mm)</th>
+            <th>Intensity (IMD)</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="dataTable">
+          <tr><td colspan="4" style="text-align: center; color: #9ca3af;">No data available</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script type="module" src="/daily-rain.js"></script>
+</body>
+</html>

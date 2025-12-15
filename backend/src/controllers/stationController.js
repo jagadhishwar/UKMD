@@ -86,7 +86,8 @@ export async function computeStationStatus() {
       const timeColField = preferredOrder.find(name => colNames.has(name));
       const timeCol = timeColField ? { Field: timeColField } : null;
       if (!timeCol) {
-        alerts.push({
+        // No time column = treat as inactive (RED)
+        inactive.push({
           station_name: meta.station_name,
           table_name: meta.table_name,
           district: meta.district,
@@ -106,7 +107,8 @@ export async function computeStationStatus() {
         LIMIT 1
       `);
       if (!latest.length || !latest[0].reporting_time) {
-        alerts.push({
+        // No data = treat as inactive (RED)
+        inactive.push({
           station_name: meta.station_name,
           table_name: meta.table_name,
           district: meta.district,
@@ -128,12 +130,17 @@ export async function computeStationStatus() {
         last_reporting_time: reportTime.toISOString(),
         hours_since: Math.round(hoursSince * 100) / 100
       };
-      if (hoursSince <= 1) active.push(stationInfo);
-      else if (hoursSince <= 6) inactive.push(stationInfo);
-      else alerts.push(stationInfo);
+      // Updated rule: Active if reported within last 1 hour, otherwise Inactive (RED)
+      if (hoursSince <= 1) {
+        active.push(stationInfo);
+      } else {
+        // All stations that haven't reported in over 1 hour are marked as Inactive (RED)
+        inactive.push(stationInfo);
+      }
     } catch (err) {
       console.warn(`⚠️ Error checking ${meta.table_name}: ${err.message}`);
-      alerts.push({
+      // Table errors = treat as inactive (RED)
+      inactive.push({
         station_name: meta.station_name,
         table_name: meta.table_name,
         district: meta.district,
@@ -207,9 +214,9 @@ export async function exportStationStatus(req, res) {
         const reportTime = new Date(latest[0].reporting_time);
         const hoursSince = (new Date() - reportTime) / (1000 * 60 * 60);
         
-        let category = 'alerts';
+        // Updated: active if ≤1h, inactive (RED) if >1h
+        let category = 'inactive';
         if (hoursSince <= 1) category = 'active';
-        else if (hoursSince <= 6) category = 'inactive';
         
         if (category === type) {
           stations.push({

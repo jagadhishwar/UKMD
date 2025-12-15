@@ -141,10 +141,14 @@ function renderMap(stations){
   clearMarkers();
   stations.forEach(s => {
     if (!s.latitude || !s.longitude) return;
-    const color = s.status === 'danger' ? 'red' : (s.status === 'warning' ? 'orange' : 'green');
+    const pinClass = statusClass(s.status);
+    const isCritical = pinClass === 'danger';
     const icon = L.divIcon({
-      className: 'marker',
-      html: `<div style="background:${color}; width:14px; height:14px; border-radius:50%; border:2px solid #fff; box-shadow:0 1px 3px rgba(0,0,0,.3);"></div>`
+      className: 'pin-wrapper',
+      iconSize: [22, 30],
+      iconAnchor: [11, 30],
+      popupAnchor: [0, -24],
+      html: `<div class="pin ${pinClass} ${isCritical ? 'pulse' : ''}"></div>`
     });
     const m = L.marker([s.latitude, s.longitude], { icon }).addTo(map)
       .bindPopup(`<b>${s.station_name}</b><br>${s.district || ''}<br>Sum rain: ${(s.sum_rainfall||0).toFixed(2)} mm`);

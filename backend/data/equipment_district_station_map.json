@@ -5,8 +5,8 @@
     "table_name": "dewal",
     "district": "CHAMOLI",
     "type": "AWS",
-    "lat": 30.10138888888889,
-    "lon": 79.37083333333332
+    "lat": 30.253183,
+    "lon": 79.251063
   },
   {
     "station_name": "Ghat",
@@ -14,8 +14,8 @@
     "table_name": "ghat",
     "district": "CHAMOLI",
     "type": "AWS",
-    "lat": 30.269444444444442,
-    "lon": 79.42222222222223
+    "lat": 30.397356,
+    "lon": 79.6311
   },
   {
     "station_name": "Gochar",
@@ -23,8 +23,8 @@
     "table_name": "gochar",
     "district": "CHAMOLI",
     "type": "AWS",
-    "lat": 30.291666666666668,
-    "lon": 79.33888888888889
+    "lat": 30.597058,
+    "lon": 79.396761
   },
   {
     "station_name": "Karnaprayag",
@@ -32,8 +32,8 @@
     "table_name": "karnaprayag",
     "district": "CHAMOLI",
     "type": "AWS",
-    "lat": 30.261111111111113,
-    "lon": 79.25972222222222
+    "lat": 30.285766,
+    "lon": 79.506432
   },
   {
     "station_name": "Pandukeshwar",
@@ -41,8 +41,8 @@
     "table_name": "pandukeshwar",
     "district": "CHAMOLI",
     "type": "AWS",
-    "lat": 30.66111111111111,
-    "lon": 79.56944444444444
+    "lat": 30.303382,
+    "lon": 79.693851
   },
   {
     "station_name": "Pokhari",
@@ -50,8 +50,8 @@
     "table_name": "pokhari",
     "district": "CHAMOLI",
     "type": "AWS",
-    "lat": 30.361111111111114,
-    "lon": 79.41111111111111
+    "lat": 30.33126,
+    "lon": 79.380711
   },
   {
     "station_name": "Tapovan",
@@ -59,8 +59,8 @@
     "table_name": "tapovan",
     "district": "CHAMOLI",
     "type": "AWS",
-    "lat": 30.55138888888889,
-    "lon": 79.59027777777777
+    "lat": 30.465288,
+    "lon": 79.518615
   },
   {
     "station_name": "Tharalai",
@@ -68,8 +68,8 @@
     "table_name": "tharalai",
     "district": "CHAMOLI",
     "type": "AWS",
-    "lat": 30.070833333333333,
-    "lon": 79.55972222222222
+    "lat": 30.323238,
+    "lon": 79.346411
   },
   {
     "station_name": "Badrinath",
@@ -77,8 +77,8 @@
     "table_name": "badrinath",
     "district": "CHAMOLI",
     "type": "AWS",
-    "lat": 30.736666666666668,
-    "lon": 79.485
+    "lat": 30.46047,
+    "lon": 79.754597
   },
   {
     "station_name": "Ghangariya",
@@ -86,8 +86,8 @@
     "table_name": "ghangariya",
     "district": "CHAMOLI",
     "type": "AWS",
-    "lat": 30.730555555555554,
-    "lon": 79.60833333333333
+    "lat": 30.275067,
+    "lon": 79.394571
   },
   {
     "station_name": "Lakhamandal",
@@ -95,8 +95,8 @@
     "table_name": "lakhamandal",
     "district": "DEHRADUN",
     "type": "AWS",
-    "lat": 30.734722222222224,
-    "lon": 78.09027777777777
+    "lat": 30.469908,
+    "lon": 77.850793
   },
   {
     "station_name": "Mussoorie",
@@ -104,8 +104,8 @@
     "table_name": "mussoorie",
     "district": "DEHRADUN",
     "type": "AWS",
-    "lat": 30.45,
-    "lon": 78.07777777777777
+    "lat": 30.290509,
+    "lon": 78.153956
   },
   {
     "station_name": "Nagthat",
@@ -113,8 +113,8 @@
     "table_name": "nagthat",
     "district": "DEHRADUN",
     "type": "AWS",
-    "lat": 30.604166666666668,
-    "lon": 77.92777777777778
+    "lat": 30.390093,
+    "lon": 78.14584
   },
   {
     "station_name": "Railwala",
@@ -122,8 +122,8 @@
     "table_name": "railwala",
     "district": "DEHRADUN",
     "type": "AWS",
-    "lat": 30.047222222222224,
-    "lon": 78.24027777777778
+    "lat": 30.240866,
+    "lon": 78.246588
   },
   {
     "station_name": "Sahaspur",
@@ -131,8 +131,8 @@
     "table_name": "sahaspur",
     "district": "DEHRADUN",
     "type": "AWS",
-    "lat": 30.379166666666666,
-    "lon": 77.87638888888888
+    "lat": 30.276113,
+    "lon": 78.365013
   },
   {
     "station_name": "Chakrata",
@@ -140,8 +140,8 @@
     "table_name": "chakrata",
     "district": "DEHRADUN",
     "type": "AWS",
-    "lat": 30.705555555555556,
-    "lon": 77.86944444444444
+    "lat": 30.414459,
+    "lon": 78.136812
   },
   {
     "station_name": "Kalsi",
@@ -149,8 +149,8 @@
     "table_name": "kalsi",
     "district": "DEHRADUN",
     "type": "AWS",
-    "lat": 30.4566975,
-    "lon": 78.06472777777778
+    "lat": 30.303415,
+    "lon": 78.152489
   },
   {
     "station_name": "Koti",
@@ -158,8 +158,8 @@
     "table_name": "koti",
     "district": "DEHRADUN",
     "type": "AWS",
-    "lat": 30.4566975,
-    "lon": 78.06472777777778
+    "lat": 30.431857,
+    "lon": 77.9359
   },
   {
     "station_name": "SPRG",
@@ -167,8 +167,8 @@
     "table_name": "soneprayag",
     "district": "RUDRAPRAYAG",
     "type": "AWS",
-    "lat": 30.63583388888889,
-    "lon": 78.99964416666667
+    "lat": 30.37048,
+    "lon": 78.872819
   },
   {
     "station_name": "RPYG",
@@ -176,8 +176,8 @@
     "table_name": "rudraprayag",
     "district": "RUDRAPRAYAG",
     "type": "AWS",
-    "lat": 30.285797222222225,
-    "lon": 78.98459638888889
+    "lat": 30.274469,
+    "lon": 78.875031
   },
   {
     "station_name": "JCTI",
@@ -185,8 +185,8 @@
     "table_name": "jankichatti",
     "district": "UTTARKASHI",
     "type": "AWS",
-    "lat": 30.977665,
-    "lon": 78.44099416666667
+    "lat": 30.652713,
+    "lon": 79.076933
   },
   {
     "station_name": "Bageshwar",
@@ -194,8 +194,8 @@
     "table_name": "bageshwar",
     "district": "BAGESHWAR",
     "type": "AWS",
-    "lat": 29.838058333333333,
-    "lon": 79.76425166666667
+    "lat": 29.892107,
+    "lon": 79.646947
   },
   {
     "station_name": "Garud",
@@ -203,8 +203,8 @@
     "table_name": "garud",
     "district": "BAGESHWAR",
     "type": "AWS",
-    "lat": 29.844444444444445,
-    "lon": 79.63611111111112
+    "lat": 29.822528,
+    "lon": 79.567249
   },
   {
     "station_name": "Kandaa",
@@ -212,8 +212,8 @@
     "table_name": "Kandaa",
     "district": "BAGESHWAR",
     "type": "AWS",
-    "lat": 29.90138888888889,
-    "lon": 79.625
+    "lat": 29.939624,
+    "lon": 79.727089
   },
   {
     "station_name": "Kosanai",
@@ -221,8 +221,8 @@
     "table_name": "kosanai",
     "district": "BAGESHWAR",
     "type": "AWS",
-    "lat": 29.90138888888889,
-    "lon": 79.625
+    "lat": 29.986557,
+    "lon": 79.864855
   },
   {
     "station_name": "Loharkhet/Song",
@@ -230,8 +230,8 @@
     "table_name": "Loharkhet/Song",
     "district": "BAGESHWAR",
     "type": "AWS",
-    "lat": 29.93611111111111,
-    "lon": 79.88472222222222
+    "lat": 29.897811,
+    "lon": 79.585457
   },
   {
     "station_name": "Shamadhura",
@@ -239,8 +239,8 @@
     "table_name": "Loharkhet/Song",
     "district": "BAGESHWAR",
     "type": "AWS",
-    "lat": 29.893055555555556,
-    "lon": 79.97916666666667
+    "lat": 29.968934,
+    "lon": 79.836722
   },
   {
     "station_name": "Devidhura",
@@ -248,8 +248,8 @@
     "table_name": "devidhura",
     "district": "CHAMPAWAT",
     "type": "AWS",
-    "lat": 29.379166666666666,
-    "lon": 79.96388888888889
+    "lat": 29.584529,
+    "lon": 80.184672
   },
   {
     "station_name": "Chalthi",
@@ -257,8 +257,8 @@
     "table_name": "chalthi",
     "district": "CHAMPAWAT",
     "type": "AWS",
-    "lat": 29.255555555555556,
-    "lon": 80.14444444444445
+    "lat": 29.585009,
+    "lon": 80.245644
   },
   {
     "station_name": "Champaawat",
@@ -266,8 +266,8 @@
     "table_name": "champaawat",
     "district": "CHAMPAWAT",
     "type": "AWS",
-    "lat": 29.34722222222222,
-    "lon": 80.10555555555555
+    "lat": 29.436146,
+    "lon": 80.005678
   },
   {
     "station_name": "Tanakpuer",
@@ -275,8 +275,8 @@
     "table_name": "tanakpuer",
     "district": "CHAMPAWAT",
     "type": "AWS",
-    "lat": 29.075,
-    "lon": 80.125
+    "lat": 29.598539,
+    "lon": 80.140648
   },
   {
     "station_name": "Lohaaghat",
@@ -284,8 +284,8 @@
     "table_name": "lohaghaat",
     "district": "CHAMPAWAT",
     "type": "AWS",
-    "lat": 29.40138888888889,
-    "lon": 80.08472222222221
+    "lat": 29.524955,
+    "lon": 80.209257
   },
   {
     "station_name": "NATL",
@@ -293,8 +293,8 @@
     "table_name": "naintal",
     "district": "NAINITAL",
     "type": "AWS",
-    "lat": 29.386985833333334,
-    "lon": 79.45213805555557
+    "lat": 29.306613,
+    "lon": 79.589635
   },
   {
     "station_name": "PORI",
@@ -302,8 +302,8 @@
     "table_name": "pauri",
     "district": "PAURI",
     "type": "AWS",
-    "lat": 30.152853055555553,
-    "lon": 78.76943194444445
+    "lat": 29.747081,
+    "lon": 78.972678
   },
   {
     "station_name": "KWAR",
@@ -311,8 +311,8 @@
     "table_name": "kotdwar",
     "district": "PAURI",
     "type": "AWS",
-    "lat": 29.7543775,
-    "lon": 78.52234638888889
+    "lat": 30.16659,
+    "lon": 78.652088
   },
   {
     "station_name": "HDWR",
@@ -320,22 +320,26 @@
     "table_name": "haridwar",
     "district": "HARIDWAR",
     "type": "AWS",
-    "lat": 29.952268611111112,
-    "lon": 78.16282666666667
+    "lat": 29.732329,
+    "lon": 77.993268
   },
   {
     "station_name": "KPUR",
     "station_id": "4681104C",
     "table_name": "khanpur",
     "district": "HARIDWAR",
-    "type": "AWS"
+    "type": "AWS",
+    "lat": 29.728946,
+    "lon": 77.965927
   },
   {
     "station_name": "NNGR",
     "station_id": "4681F3BE",
     "table_name": "narendra nagar",
     "district": "TEHRI",
-    "type": "AWS"
+    "type": "AWS",
+    "lat": 30.585008,
+    "lon": 78.390043
   },
   {
     "station_name": "Jainti",
@@ -343,8 +347,8 @@
     "table_name": "jainti",
     "district": "ALMORA",
     "type": "AWS",
-    "lat": 29.522777777777776,
-    "lon": 79.82777777777777
+    "lat": 29.796179,
+    "lon": 79.303218
   },
   {
     "station_name": "Bhainsiya Chhana",
@@ -352,8 +356,8 @@
     "table_name": "bhainsiya chhana",
     "district": "ALMORA",
     "type": "AWS",
-    "lat": 29.620944444444444,
-    "lon": 79.68675
+    "lat": 29.756161,
+    "lon": 79.682501
   },
   {
     "station_name": "Almora",
@@ -361,8 +365,8 @@
     "table_name": "almora",
     "district": "ALMORA",
     "type": "AWS",
-    "lat": 29.601444444444446,
-    "lon": 79.66358333333334
+    "lat": 29.894895,
+    "lon": 79.60573
   },
   {
     "station_name": "Bhikiyasain",
@@ -370,8 +374,8 @@
     "table_name": "bhikiyasain",
     "district": "ALMORA",
     "type": "AWS",
-    "lat": 29.739472222222222,
-    "lon": 79.3926388888889
+    "lat": 29.778322,
+    "lon": 79.638546
   },
   {
     "station_name": "Chaukhutiya",
@@ -379,8 +383,8 @@
     "table_name": "chaukhutiya",
     "district": "ALMORA",
     "type": "AWS",
-    "lat": 29.697416666666665,
-    "lon": 79.42177777777778
+    "lat": 29.71184,
+    "lon": 79.447513
   },
   {
     "station_name": "Dwarhat",
@@ -388,8 +392,8 @@
     "table_name": "dwarhat",
     "district": "ALMORA",
     "type": "AWS",
-    "lat": 29.77363888888889,
-    "lon": 79.43625
+    "lat": 29.875147,
+    "lon": 79.370215
   },
   {
     "station_name": "Jageshwar",
@@ -397,8 +401,8 @@
     "table_name": "jageshwar",
     "district": "ALMORA",
     "type": "AWS",
-    "lat": 29.686888888888888,
-    "lon": 79.76913888888889
+    "lat": 29.711658,
+    "lon": 79.405113
   },
   {
     "station_name": "Sitlakhet",
@@ -406,8 +410,8 @@
     "table_name": "Sitlakhet",
     "district": "ALMORA",
     "type": "AWS",
-    "lat": 29.66738888888889,
-    "lon": 79.49588888888889
+    "lat": 29.643619,
+    "lon": 79.649326
   },
   {
     "station_name": "Sult",
@@ -415,8 +419,8 @@
     "table_name": "sult",
     "district": "ALMORA",
     "type": "AWS",
-    "lat": 29.710805555555556,
-    "lon": 79.40141666666668
+    "lat": 29.877738,
+    "lon": 79.644365
   },
   {
     "station_name": "Takula",
@@ -424,8 +428,8 @@
     "table_name": "takula",
     "district": "ALMORA",
     "type": "AWS",
-    "lat": 29.786522222222224,
-    "lon": 79.50806944444444
+    "lat": 29.523328,
+    "lon": 79.343142
   },
   {
     "station_name": "Aulli",
@@ -433,8 +437,8 @@
     "table_name": "aulii",
     "district": "CHAMOLI",
     "type": "ASG",
-    "lat": 30.10138888888889,
-    "lon": 79.37083333333332
+    "lat": 30.231992,
+    "lon": 79.252039
   },
   {
     "station_name": "Bhadrinath",
@@ -442,8 +446,8 @@
     "table_name": "badrinath",
     "district": "CHAMOLI",
     "type": "ASG",
-    "lat": 30.269444444444442,
-    "lon": 79.42222222222223
+    "lat": 30.595342,
+    "lon": 79.645032
   },
   {
     "station_name": "Gangariya",
@@ -451,8 +455,8 @@
     "table_name": "aulii",
     "district": "CHAMOLI",
     "type": "ASG",
-    "lat": 30.291666666666668,
-    "lon": 79.33888888888889
+    "lat": 30.509549,
+    "lon": 79.618714
   },
   {
     "station_name": "JCTI",
@@ -460,8 +464,8 @@
     "table_name": "jankichatti",
     "district": "UTTARKASHI",
     "type": "ASG",
-    "lat": 30.977665,
-    "lon": 78.44099416666667
+    "lat": 30.901605,
+    "lon": 78.585705
   },
   {
     "station_name": "Lohaghaat",
@@ -469,8 +473,8 @@
     "table_name": "lohaghaat",
     "district": "CHAMPAWAT",
     "type": "ASG",
-    "lat": 29.255555555555556,
-    "lon": 80.14444444444445
+    "lat": 29.325994,
+    "lon": 80.08896
   },
   {
     "station_name": "DLTI",
@@ -478,8 +482,8 @@
     "table_name": "dhanlti",
     "district": "TEHRI",
     "type": "ASG",
-    "lat": 30.424688333333336,
-    "lon": 78.24715916666666
+    "lat": 30.483309,
+    "lon": 78.427568
   },
   {
     "station_name": "Koosani",
@@ -487,8 +491,8 @@
     "table_name": "kosanai",
     "district": "BAGESHWAR",
     "type": "ASG",
-    "lat": 29.905555555555555,
-    "lon": 79.87083333333332
+    "lat": 29.972086,
+    "lon": 79.675807
   },
   {
     "station_name": "Chakraataa",
@@ -496,8 +500,8 @@
     "table_name": "chakraataa",
     "district": "DEHRADUN",
     "type": "ASG",
-    "lat": 30.705555555555556,
-    "lon": 77.86944444444444
+    "lat": 30.632089,
+    "lon": 78.35101
   },
   {
     "station_name": "Musorie",
@@ -505,8 +509,8 @@
     "table_name": "musorie",
     "district": "DEHRADUN",
     "type": "ASG",
-    "lat": 30.45,
-    "lon": 78.07777777777777
+    "lat": 30.336854,
+    "lon": 78.052599
   },
   {
     "station_name": "Asharori",
@@ -514,8 +518,8 @@
     "table_name": "asharori",
     "district": "DEHRADUN",
     "type": "ARG",
-    "lat": 30.249666666666666,
-    "lon": 77.98103611111111
+    "lat": 30.338992,
+    "lon": 78.118851
   },
   {
     "station_name": "Sahastradhara",
@@ -523,8 +527,8 @@
     "table_name": "sahastradhara",
     "district": "DEHRADUN",
     "type": "ARG",
-    "lat": 30.386666666666667,
-    "lon": 78.13
+    "lat": 30.594115,
+    "lon": 78.363312
   },
   {
     "station_name": "UttTechUni",
@@ -532,8 +536,8 @@
     "table_name": "utttechuni",
     "district": "DEHRADUN",
     "type": "ARG",
-    "lat": 30.40833333333333,
-    "lon": 77.99861111111112
+    "lat": 30.162369,
+    "lon": 77.901351
   },
   {
     "station_name": "Vikasnagar",
@@ -541,8 +545,8 @@
     "table_name": "Vikasnagar",
     "district": "DEHRADUN",
     "type": "ARG",
-    "lat": 30.45138888888889,
-    "lon": 77.77222222222223
+    "lat": 30.676975,
+    "lon": 78.076946
   },
   {
     "station_name": "Banbasa",
@@ -550,8 +554,8 @@
     "table_name": "banbasa",
     "district": "CHAMPAWAT",
     "type": "ARG",
-    "lat": 28.995,
-    "lon": 80.08833333333332
+    "lat": 29.561701,
+    "lon": 80.067648
   },
   {
     "station_name": "Bastiia",
@@ -559,8 +563,8 @@
     "table_name": "bastiia",
     "district": "CHAMPAWAT",
     "type": "ARG",
-    "lat": 29.306944444444444,
-    "lon": 80.0625
+    "lat": 29.43894,
+    "lon": 80.154594
   },
   {
     "station_name": "Mana",
@@ -568,8 +572,8 @@
     "table_name": "mana",
     "district": "CHAMOLI",
     "type": "ARG",
-    "lat": 30.529166666666665,
-    "lon": 79.57083333333333
+    "lat": 30.68011,
+    "lon": 79.277569
   },
   {
     "station_name": "BMTL",
@@ -577,8 +581,8 @@
     "table_name": "bhimtal",
     "district": "NAINITAL",
     "type": "ARG",
-    "lat": 29.342364999999997,
-    "lon": 79.56401305555555
+    "lat": 29.48326,
+    "lon": 79.686034
   },
   {
     "station_name": "Jawalapur",
@@ -586,8 +590,8 @@
     "table_name": "jawalapur",
     "district": "HARIDWAR",
     "type": "ARG",
-    "lat": 29.927,
-    "lon": 78.124
+    "lat": 29.767987,
+    "lon": 78.148989
   },
   {
     "station_name": "Chandi Devi",
@@ -595,8 +599,8 @@
     "table_name": "chandi devi",
     "district": "HARIDWAR",
     "type": "ARG",
-    "lat": 29.926000000000002,
-    "lon": 78.186
+    "lat": 29.883624,
+    "lon": 78.002025
   },
   {
     "station_name": "Nirangarpur",
@@ -604,8 +608,8 @@
     "table_name": "Nirangarpur",
     "district": "HARIDWAR",
     "type": "ARG",
-    "lat": 29.836,
-    "lon": 78.022
+    "lat": 29.801355,
+    "lon": 78.150425
   },
   {
     "station_name": "Bhagwanpur",
@@ -613,8 +617,8 @@
     "table_name": "bhagwanpur",
     "district": "HARIDWAR",
     "type": "ARG",
-    "lat": 29.87,
-    "lon": 77.884
+    "lat": 29.710147,
+    "lon": 77.923298
   },
   {
     "station_name": "Haridwar",
@@ -622,8 +626,8 @@
     "table_name": "haridwar",
     "district": "HARIDWAR",
     "type": "ARG",
-    "lat": 29.959,
-    "lon": 78.164
+    "lat": 29.777742,
+    "lon": 77.911671
   },
   {
     "station_name": "Khanpur",
@@ -631,8 +635,8 @@
     "table_name": "khanpur",
     "district": "HARIDWAR",
     "type": "ARG",
-    "lat": 29.663999999999998,
-    "lon": 77.95700000000001
+    "lat": 29.985136,
+    "lon": 78.278179
   },
   {
     "station_name": "Laksar",
@@ -640,8 +644,8 @@
     "table_name": "laksar",
     "district": "HARIDWAR",
     "type": "ARG",
-    "lat": 29.754,
-    "lon": 78.041
+    "lat": 29.999438,
+    "lon": 78.188958
   },
   {
     "station_name": "Narsan Kurdi",
@@ -649,8 +653,8 @@
     "table_name": "narsan kurdi",
     "district": "HARIDWAR",
     "type": "ARG",
-    "lat": 29.729999999999997,
-    "lon": 77.977
+    "lat": 29.755406,
+    "lon": 77.990721
   },
   {
     "station_name": "CHBA",
@@ -658,8 +662,8 @@
     "table_name": "chamba",
     "district": "TEHRI",
     "type": "ARG",
-    "lat": 30.346806666666666,
-    "lon": 78.39724861111112
+    "lat": 30.257718,
+    "lon": 78.309998
   },
   {
     "station_name": "PNGR",
@@ -667,8 +671,8 @@
     "table_name": "pratapnagar",
     "district": "TEHRI",
     "type": "ARG",
-    "lat": 30.45503111111111,
-    "lon": 78.49058583333334
+    "lat": 30.349195,
+    "lon": 78.309571
   },
   {
     "station_name": "Masi",
@@ -676,8 +680,8 @@
     "table_name": "almora",
     "district": "ALMORA",
     "type": "ARG",
-    "lat": 29.633577777777777,
-    "lon": 79.68180500000001
+    "lat": 29.587197,
+    "lon": 79.437386
   },
   {
     "station_name": "Dangoli",
@@ -685,8 +689,8 @@
     "table_name": "Dangoli",
     "district": "BAGESHWAR",
     "type": "ARG",
-    "lat": 29.853333333333335,
-    "lon": 79.74583333333334
+    "lat": 29.987748,
+    "lon": 79.792592
   },
   {
     "station_name": "Dana",
@@ -694,8 +698,8 @@
     "table_name": "Dangoli",
     "district": "BAGESHWAR",
     "type": "ARG",
-    "lat": 29.808333333333334,
-    "lon": 79.82222222222222
+    "lat": 29.878362,
+    "lon": 79.712721
   },
   {
     "station_name": "Banbasa",
@@ -703,8 +707,8 @@
     "type": "ARG",
     "station_id": "4683D0A6",
     "table_name": "Banbasa",
-    "lat": 29.874334911805214,
-    "lon": 79.33815001085348
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Lohaghaat",
@@ -712,8 +716,8 @@
     "type": "ASG",
     "station_id": "4683F898",
     "table_name": "Lohaghaat",
-    "lat": 29.4540136889152,
-    "lon": 79.26430428948991
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Chalthi",
@@ -721,8 +725,8 @@
     "type": "AWS",
     "station_id": "4683DE74",
     "table_name": "Chalthi",
-    "lat": 29.881970619450414,
-    "lon": 79.02968631176195
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Champaawat",
@@ -730,8 +734,8 @@
     "type": "AWS",
     "station_id": "4683BB92",
     "table_name": "Champaawat",
-    "lat": 29.687411778602865,
-    "lon": 79.10295699824968
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Devidhura",
@@ -739,8 +743,8 @@
     "type": "AWS",
     "station_id": "4683EBEE",
     "table_name": "Devidhura",
-    "lat": 29.60115129586484,
-    "lon": 79.5251478577177
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Lohaaghat",
@@ -748,8 +752,8 @@
     "type": "AWS",
     "station_id": "4683F64A",
     "table_name": "Lohaaghat",
-    "lat": 29.694418392911114,
-    "lon": 79.13745314928947
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Tanakpuer",
@@ -757,8 +761,8 @@
     "type": "AWS",
     "station_id": "4683C3D0",
     "table_name": "Tanakpuer",
-    "lat": 29.74882020239529,
-    "lon": 79.32317989978786
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Bhimtal",
@@ -766,8 +770,8 @@
     "type": "ARG",
     "station_id": "4683705E",
     "table_name": "Bhimtal",
-    "lat": 29.48803746601724,
-    "lon": 79.40785950662436
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Chorgallia",
@@ -775,8 +779,8 @@
     "type": "ARG",
     "station_id": "4683A8E4",
     "table_name": "Chorgallia",
-    "lat": 29.529631771464707,
-    "lon": 79.03833609571666
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Mukteshwar",
@@ -784,8 +788,8 @@
     "type": "ASG",
     "station_id": "4683B540",
     "table_name": "Mukteshwar",
-    "lat": 29.904549852920464,
-    "lon": 79.34583393937933
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Aulii",
@@ -793,8 +797,8 @@
     "type": "AWS",
     "station_id": "4682473E",
     "table_name": "Aulii",
-    "lat": 29.479970285741956,
-    "lon": 79.96230532523705
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Betalghat",
@@ -802,8 +806,8 @@
     "type": "AWS",
     "station_id": "468380DA",
     "table_name": "Betalghat",
-    "lat": 29.668271783149354,
-    "lon": 79.14247598917954
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Dharichuala",
@@ -811,8 +815,8 @@
     "type": "AWS",
     "station_id": "4.68E+12",
     "table_name": "Dharichuala",
-    "lat": 29.452349642627123,
-    "lon": 79.80968110861102
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Haldwani",
@@ -820,8 +824,8 @@
     "type": "AWS",
     "station_id": "46839D7E",
     "table_name": "Haldwani",
-    "lat": 29.46660577442707,
-    "lon": 80.00069849665178
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Kaladhungi",
@@ -829,8 +833,8 @@
     "type": "AWS",
     "station_id": "4683A636",
     "table_name": "Kaladhungi",
-    "lat": 29.495900679130546,
-    "lon": 79.05585978649297
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Naintal",
@@ -838,8 +842,8 @@
     "type": "AWS",
     "station_id": "46837E8C",
     "table_name": "Naintal",
-    "lat": 29.646088981269436,
-    "lon": 79.29741644307538
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Pancheshwar",
@@ -847,8 +851,8 @@
     "type": "AWS",
     "station_id": "468404FA",
     "table_name": "Pancheshwar",
-    "lat": 29.553010306069808,
-    "lon": 79.66058889835965
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Pati",
@@ -856,8 +860,8 @@
     "type": "AWS",
     "station_id": "4683E53C",
     "table_name": "Pati",
-    "lat": 29.602017921330646,
-    "lon": 79.88339951416299
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Ramnagar",
@@ -865,8 +869,8 @@
     "type": "AWS",
     "station_id": "468393AC",
     "table_name": "Ramnagar",
-    "lat": 29.95000915567897,
-    "lon": 79.96739169429053
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Bhaarsar",
@@ -874,8 +878,8 @@
     "type": "ASG",
     "station_id": "46817B78",
     "table_name": "Bhaarsar",
-    "lat": 29.53503670371596,
-    "lon": 79.91076959829229
+    "lat": 30.222963,
+    "lon": 78.559904
   },
   {
     "station_name": "Kalagarh",
@@ -883,8 +887,8 @@
     "type": "AWS",
     "station_id": "46815D94",
     "table_name": "Kalagarh",
-    "lat": 29.915744535822387,
-    "lon": 80.01540855829127
+    "lat": 30.223614,
+    "lon": 78.821057
   },
   {
     "station_name": "Kotdwar",
@@ -892,8 +896,8 @@
     "type": "AWS",
     "station_id": "46815346",
     "table_name": "Kotdwar",
-    "lat": 29.5275349112895,
-    "lon": 80.02947044993849
+    "lat": 29.92505,
+    "lon": 78.505749
   },
   {
     "station_name": "Laldhang",
@@ -901,8 +905,8 @@
     "type": "AWS",
     "station_id": "4681680E",
     "table_name": "Laldhang",
-    "lat": 29.93646771490854,
-    "lon": 79.65376371006698
+    "lat": 29.77025,
+    "lon": 78.697732
   },
   {
     "station_name": "Landsdown",
@@ -910,8 +914,8 @@
     "type": "AWS",
     "station_id": "46819658",
     "table_name": "Landsdown",
-    "lat": 29.829544356184932,
-    "lon": 79.50474850009388
+    "lat": 30.099326,
+    "lon": 78.461572
   },
   {
     "station_name": "Nainnidanda",
@@ -919,8 +923,8 @@
     "type": "AWS",
     "station_id": "46814EE2",
     "table_name": "Nainnidanda",
-    "lat": 29.920848353073136,
-    "lon": 79.60434059431863
+    "lat": 30.29882,
+    "lon": 78.775837
   },
   {
     "station_name": "Parpunda Khal",
@@ -928,8 +932,8 @@
     "type": "AWS",
     "station_id": "468136A0",
     "table_name": "Parpunda_Khal",
-    "lat": 29.60078078423148,
-    "lon": 79.41625536641321
+    "lat": 30.19195,
+    "lon": 78.58778
   },
   {
     "station_name": "Pauri",
@@ -937,8 +941,8 @@
     "type": "AWS",
     "station_id": "46812B04",
     "table_name": "Pauri",
-    "lat": 29.752431292618134,
-    "lon": 79.96399316953334
+    "lat": 30.299837,
+    "lon": 78.473582
   },
   {
     "station_name": "Rikhnikhal",
@@ -946,8 +950,8 @@
     "type": "AWS",
     "station_id": "4681852E",
     "table_name": "Rikhnikhal",
-    "lat": 29.713650356037316,
-    "lon": 79.30507104506563
+    "lat": 30.205749,
+    "lon": 78.943405
   },
   {
     "station_name": "Rishikesh",
@@ -955,8 +959,8 @@
     "type": "AWS",
     "station_id": "4680D97A",
     "table_name": "Rishikesh",
-    "lat": 29.89918716149026,
-    "lon": 79.49845055294777
+    "lat": 29.967572,
+    "lon": 78.659087
   },
   {
     "station_name": "Satpuli",
@@ -964,8 +968,8 @@
     "type": "AWS",
     "station_id": "46813872",
     "table_name": "Satpuli",
-    "lat": 29.585524958167817,
-    "lon": 79.65586545260429
+    "lat": 29.883306,
+    "lon": 78.472432
   },
   {
     "station_name": "Srinagar",
@@ -973,8 +977,8 @@
     "type": "AWS",
     "station_id": "46814030",
     "table_name": "Srinagar",
-    "lat": 29.56578092042743,
-    "lon": 79.44828196741
+    "lat": 30.197213,
+    "lon": 78.883425
   },
   {
     "station_name": "Syunsi",
@@ -982,8 +986,8 @@
     "type": "AWS",
     "station_id": "46818BFC",
     "table_name": "Syunsi",
-    "lat": 29.598231392589593,
-    "lon": 79.8983086076469
+    "lat": 29.84866,
+    "lon": 78.95326
   },
   {
     "station_name": "Thailisain",
@@ -991,8 +995,8 @@
     "type": "AWS",
     "station_id": "468175AA",
     "table_name": "Thailisain",
-    "lat": 29.597940798193626,
-    "lon": 79.2215981014712
+    "lat": 30.260728,
+    "lon": 78.503883
   },
   {
     "station_name": "Yamkeshwar",
@@ -1000,8 +1004,8 @@
     "type": "AWS",
     "station_id": "468166DC",
     "table_name": "Yamkeshwar",
-    "lat": 29.787952621876926,
-    "lon": 79.37764870483205
+    "lat": 29.992636,
+    "lon": 78.442413
   },
   {
     "station_name": "Berinag",
@@ -1009,8 +1013,8 @@
     "type": "ARG",
     "station_id": "4684195E",
     "table_name": "Berinag",
-    "lat": 29.90007549918439,
-    "lon": 79.57420277850775
+    "lat": 29.899391,
+    "lon": 79.703036
   },
   {
     "station_name": "Ganai Gangoli",
@@ -1018,8 +1022,8 @@
     "type": "ARG",
     "station_id": "468447F0",
     "table_name": "Ganai_Gangoli",
-    "lat": 29.521902885394024,
-    "lon": 79.11671929153529
+    "lat": 29.63335,
+    "lon": 79.828954
   },
   {
     "station_name": "Jhulaghat",
@@ -1027,8 +1031,8 @@
     "type": "ARG",
     "station_id": "46846FCE",
     "table_name": "Jhulaghat",
-    "lat": 29.853091202091186,
-    "lon": 79.65857351203687
+    "lat": 29.920924,
+    "lon": 80.484366
   },
   {
     "station_name": "Pithoragarh-Thal",
@@ -1036,8 +1040,8 @@
     "type": "ARG",
     "station_id": "4684178C",
     "table_name": "Pithoragarh-Thal",
-    "lat": 29.67304837880127,
-    "lon": 79.25828617299386
+    "lat": 29.84207,
+    "lon": 80.35495
   },
   {
     "station_name": "Tawaghat",
@@ -1045,8 +1049,8 @@
     "type": "ARG",
     "station_id": "46843160",
     "table_name": "Tawaghat",
-    "lat": 29.5772180973816,
-    "lon": 79.30203790425972
+    "lat": 29.900119,
+    "lon": 80.453642
   },
   {
     "station_name": "Munsyarii",
@@ -1054,8 +1058,8 @@
     "type": "ASG",
     "station_id": "46845486",
     "table_name": "Munsyarii",
-    "lat": 29.634677610245948,
-    "lon": 79.77795547179703
+    "lat": 29.570738,
+    "lon": 80.321095
   },
   {
     "station_name": "DharIchuwla",
@@ -1063,8 +1067,8 @@
     "type": "AWS",
     "station_id": "46842CC4",
     "table_name": "DharIchuwla",
-    "lat": 29.70482390910196,
-    "lon": 79.10186761035415
+    "lat": 29.727894,
+    "lon": 79.742852
   },
   {
     "station_name": "Didihat",
@@ -1072,8 +1076,8 @@
     "type": "AWS",
     "station_id": "4684726A",
     "table_name": "Didihat",
-    "lat": 29.737563246300375,
-    "lon": 79.66329615382716
+    "lat": 29.714906,
+    "lon": 79.819034
   },
   {
     "station_name": "Gangolihat",
@@ -1081,8 +1085,8 @@
     "type": "AWS",
     "station_id": "46842216",
     "table_name": "Gangolihat",
-    "lat": 29.960291177659983,
-    "lon": 79.08880637027418
+    "lat": 29.932202,
+    "lon": 80.226174
   },
   {
     "station_name": "Jauljibi",
@@ -1090,8 +1094,8 @@
     "type": "AWS",
     "station_id": "4684611C",
     "table_name": "Jauljibi",
-    "lat": 29.705249663192458,
-    "lon": 79.28746285371342
+    "lat": 29.975565,
+    "lon": 80.17527
   },
   {
     "station_name": "Kanalichhina",
@@ -1099,8 +1103,8 @@
     "type": "AWS",
     "station_id": "46840A28",
     "table_name": "Kanalichhina",
-    "lat": 29.72859533445156,
-    "lon": 79.33595107202561
+    "lat": 29.710738,
+    "lon": 80.456904
   },
   {
     "station_name": "Chopta",
@@ -1108,8 +1112,8 @@
     "type": "ASG",
     "station_id": "4682CFF8",
     "table_name": "Chopta",
-    "lat": 29.788715960166595,
-    "lon": 79.91427655818777
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Kedarmath",
@@ -1117,8 +1121,8 @@
     "type": "ASG",
     "station_id": "46829156",
     "table_name": "Kedarmath",
-    "lat": 29.714675192398083,
-    "lon": 79.28073155510117
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Agastyamuni",
@@ -1126,8 +1130,8 @@
     "type": "AWS",
     "station_id": "4682B7BA",
     "table_name": "Agastyamuni",
-    "lat": 29.514148202575853,
-    "lon": 79.34184538375767
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Dugalbitta",
@@ -1135,8 +1139,8 @@
     "type": "AWS",
     "station_id": "4682A4CC",
     "table_name": "Dugalbitta",
-    "lat": 29.731172925251727,
-    "lon": 79.58323658667983
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Jakholi",
@@ -1144,8 +1148,8 @@
     "type": "AWS",
     "station_id": "4682B968",
     "table_name": "Jakholi",
-    "lat": 29.51028528457652,
-    "lon": 79.5002619199102
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Kedarnath",
@@ -1153,8 +1157,8 @@
     "type": "AWS",
     "station_id": "46828CF2",
     "table_name": "Kedarnath",
-    "lat": 29.900150938529265,
-    "lon": 79.12229389384659
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Rudraprayag",
@@ -1162,8 +1166,8 @@
     "type": "AWS",
     "station_id": "4682C12A",
     "table_name": "Rudraprayag",
-    "lat": 29.818097223602994,
-    "lon": 79.57839290757393
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Soneprayag",
@@ -1171,8 +1175,8 @@
     "type": "AWS",
     "station_id": "46829f84",
     "table_name": "Soneprayag",
-    "lat": 29.93043925613963,
-    "lon": 79.91021390370224
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Ukhimath",
@@ -1180,8 +1184,8 @@
     "type": "AWS",
     "station_id": "46828220",
     "table_name": "Ukhimath",
-    "lat": 29.810114567734608,
-    "lon": 79.21440889460696
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Baalganga/Budhakedar",
@@ -1189,8 +1193,8 @@
     "type": "ARG",
     "station_id": "4681988A",
     "table_name": "Baalganga/Budhakedar",
-    "lat": 29.891687783633326,
-    "lon": 79.44753383908427
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Chamba",
@@ -1198,8 +1202,8 @@
     "type": "ARG",
     "station_id": "4681AD10",
     "table_name": "Chamba",
-    "lat": 29.66384485570344,
-    "lon": 79.11695919814869
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Jakhnidhar",
@@ -1207,8 +1211,8 @@
     "type": "ARG",
     "station_id": "4681D552",
     "table_name": "Jakhnidhar",
-    "lat": 29.57759883157142,
-    "lon": 79.42596830784825
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Pratapnagar",
@@ -1216,8 +1220,8 @@
     "type": "ARG",
     "station_id": "4681E0C8",
     "table_name": "Pratapnagar",
-    "lat": 29.668848817492986,
-    "lon": 79.48055615299677
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Dhanlti",
@@ -1225,8 +1229,8 @@
     "type": "ASG",
     "station_id": "4681C624",
     "table_name": "Dhanlti",
-    "lat": 29.74074936518209,
-    "lon": 79.24988951977511
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Chamiyala/Lata",
@@ -1234,8 +1238,8 @@
     "type": "AWS",
     "station_id": "4681A3C2",
     "table_name": "Chamiyala/Lata",
-    "lat": 29.838758747084004,
-    "lon": 79.42430306462334
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Chandrabadni",
@@ -1243,8 +1247,8 @@
     "type": "AWS",
     "station_id": "4681DB80",
     "table_name": "Chandrabadni",
-    "lat": 29.54454118248845,
-    "lon": 79.05908779252833
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Dangchaura/Kirtinagar",
@@ -1252,8 +1256,8 @@
     "type": "AWS",
     "station_id": "4681FD6C",
     "table_name": "Dangchaura/Kirtinagar",
-    "lat": 29.658450220499393,
-    "lon": 79.91199330453327
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Dhanolti",
@@ -1261,8 +1265,8 @@
     "type": "AWS",
     "station_id": "4681BE66",
     "table_name": "Dhanolti",
-    "lat": 29.56576869282245,
-    "lon": 79.79529623883488
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Kanatal",
@@ -1270,8 +1274,8 @@
     "type": "AWS",
     "station_id": "4681B0B4",
     "table_name": "Kanatal",
-    "lat": 29.67330617812344,
-    "lon": 79.51547838248894
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Mukhim",
@@ -1279,8 +1283,8 @@
     "type": "AWS",
     "station_id": "4681EE1A",
     "table_name": "Mukhim",
-    "lat": 29.63666953508839,
-    "lon": 79.24172030540343
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Nainbagh",
@@ -1288,8 +1292,8 @@
     "type": "AWS",
     "station_id": "4681C8F6",
     "table_name": "Nainbagh",
-    "lat": 29.524970614828074,
-    "lon": 79.40075070222137
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Narendra nagar",
@@ -1297,8 +1301,8 @@
     "type": "AWS",
     "station_id": "4681F3BE",
     "table_name": "Narendra_nagar",
-    "lat": 29.648636155784597,
-    "lon": 79.98763787636689
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "New Tehri",
@@ -1306,8 +1310,8 @@
     "type": "AWS",
     "station_id": "46858014",
     "table_name": "New_Tehri",
-    "lat": 29.758648189661027,
-    "lon": 79.9513397994499
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Gadarpur",
@@ -1315,8 +1319,8 @@
     "type": "ARG",
     "station_id": "4684AAD0",
     "table_name": "Gadarpur",
-    "lat": 29.696071273179324,
-    "lon": 79.94964914324248
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Gularbhoj",
@@ -1324,8 +1328,8 @@
     "type": "ARG",
     "station_id": "4684B774",
     "table_name": "Gularbhoj",
-    "lat": 29.65655686008353,
-    "lon": 79.50127619211082
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Kichha",
@@ -1333,8 +1337,8 @@
     "type": "ARG",
     "station_id": "46849198",
     "table_name": "Kichha",
-    "lat": 29.897638246035655,
-    "lon": 79.42845970469362
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Sultanpur Patti",
@@ -1342,8 +1346,8 @@
     "type": "ARG",
     "station_id": "4684A402",
     "table_name": "Sultanpur_Patti",
-    "lat": 29.93242740725014,
-    "lon": 79.86548618522252
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Bajpur",
@@ -1351,8 +1355,8 @@
     "type": "AWS",
     "station_id": "46847CB8",
     "table_name": "Bajpur",
-    "lat": 29.54735045881415,
-    "lon": 79.93907529200054
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Kashipur",
@@ -1360,8 +1364,8 @@
     "type": "AWS",
     "station_id": "46849F4A",
     "table_name": "Kashipur",
-    "lat": 29.502421870695922,
-    "lon": 79.90802679910286
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Khatima",
@@ -1369,8 +1373,8 @@
     "type": "AWS",
     "station_id": "468482EE",
     "table_name": "Khatima",
-    "lat": 29.700797185923108,
-    "lon": 79.30703903962095
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Rudrapur",
@@ -1378,8 +1382,8 @@
     "type": "AWS",
     "station_id": "46858EC6",
     "table_name": "Rudrapur",
-    "lat": 29.580059290470558,
-    "lon": 79.86766439037805
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Haarsil",
@@ -1387,8 +1391,8 @@
     "type": "ASG",
     "station_id": "468042CA",
     "table_name": "Haarsil",
-    "lat": 29.968561471294148,
-    "lon": 79.9216974398201
+    "lat": 30.890335,
+    "lon": 78.609506
   },
   {
     "station_name": "Jankchati",
@@ -1396,8 +1400,8 @@
     "type": "ASG",
     "station_id": "4680272C",
     "table_name": "Jankchati",
-    "lat": 29.563522126999217,
-    "lon": 79.87069820356332
+    "lat": 31.026329,
+    "lon": 78.746364
   },
   {
     "station_name": "Barkot",
@@ -1405,8 +1409,8 @@
     "type": "AWS",
     "station_id": "46806AF4",
     "table_name": "Barkot",
-    "lat": 29.82331856874872,
-    "lon": 79.76683666172332
+    "lat": 30.849012,
+    "lon": 79.165252
   },
   {
     "station_name": "Chinyalisaur",
@@ -1414,8 +1418,8 @@
     "type": "AWS",
     "station_id": "46804C18",
     "table_name": "Chinyalisaur",
-    "lat": 29.81020007043037,
-    "lon": 79.13327005400308
+    "lat": 30.976433,
+    "lon": 78.747869
   },
   {
     "station_name": "Chirbasa/UCOST",
@@ -1423,8 +1427,8 @@
     "type": "AWS",
     "station_id": "46859362",
     "table_name": "Chirbasa/UCOST",
-    "lat": 29.513109965458312,
-    "lon": 79.420532112132
+    "lat": 30.73749,
+    "lon": 78.945456
   },
   {
     "station_name": "Dunda",
@@ -1432,8 +1436,8 @@
     "type": "AWS",
     "station_id": "46806426",
     "table_name": "Dunda",
-    "lat": 29.458859209319222,
-    "lon": 79.468176099607
+    "lat": 30.999705,
+    "lon": 79.186628
   },
   {
     "station_name": "Harsil",
@@ -1441,8 +1445,8 @@
     "type": "AWS",
     "station_id": "46803A88",
     "table_name": "Harsil",
-    "lat": 29.63677496608398,
-    "lon": 80.00968147381853
+    "lat": 30.973544,
+    "lon": 78.913035
   },
   {
     "station_name": "Jankichatti",
@@ -1450,8 +1454,8 @@
     "type": "AWS",
     "station_id": "46805F6E",
     "table_name": "Jankichatti",
-    "lat": 29.92219509163062,
-    "lon": 79.35055756440337
+    "lat": 30.944139,
+    "lon": 79.090236
   },
   {
     "station_name": "Mori",
@@ -1459,8 +1463,8 @@
     "type": "AWS",
     "station_id": "468001C0",
     "table_name": "Mori",
-    "lat": 29.98608351109521,
-    "lon": 79.61247246644164
+    "lat": 30.629857,
+    "lon": 79.039697
   },
   {
     "station_name": "Naugaon",
@@ -1468,8 +1472,8 @@
     "type": "AWS",
     "station_id": "468051BC",
     "table_name": "Naugaon",
-    "lat": 29.54762825717147,
-    "lon": 79.53935659233291
+    "lat": 30.799524,
+    "lon": 79.192807
   },
   {
     "station_name": "Rajgarhi",
@@ -1477,8 +1481,8 @@
     "type": "AWS",
     "station_id": "46801C64",
     "table_name": "Rajgarhi",
-    "lat": 29.815919436771633,
-    "lon": 79.6196988339923
+    "lat": 30.812372,
+    "lon": 78.601722
   },
   {
     "station_name": "Bastiia",
@@ -1486,8 +1490,8 @@
     "type": "ARG",
     "station_id": "4683CD02",
     "table_name": "Bastiia",
-    "lat": 29.870567607921082,
-    "lon": 79.49584185618305
+    "lat": 30.4,
+    "lon": 78.05
   },
   {
     "station_name": "Dugtu",
@@ -1495,8 +1499,8 @@
     "type": "AWS",
     "station_id": "46845A54",
     "table_name": "Dugtu",
-    "lat": 29.535296936617108,
-    "lon": 79.87856554803821
+    "lat": 29.884665,
+    "lon": 80.41899
   },
   {
     "station_name": "Gunji",
@@ -1504,8 +1508,8 @@
     "type": "AWS",
     "station_id": "46844922",
     "table_name": "Gunji",
-    "lat": 29.58542346508029,
-    "lon": 79.90780004912253
+    "lat": 29.952174,
+    "lon": 80.151717
   },
   {
     "station_name": "Narayan Ashram",
@@ -1513,8 +1517,8 @@
     "type": "AWS",
     "station_id": "46843FB2",
     "table_name": "Narayan_Ashram",
-    "lat": 29.485108132925404,
-    "lon": 79.44374086666767
+    "lat": 29.938545,
+    "lon": 79.79674
   },
   {
     "station_name": "Gangotri",
@@ -1522,8 +1526,8 @@
     "type": "ASG",
     "station_id": "4680345A",
     "table_name": "Gangotri",
-    "lat": 29.62680789205698,
-    "lon": 79.1382885321453
+    "lat": 30.948056,
+    "lon": 78.730069
   },
   {
     "station_name": "Gangothri",
@@ -1531,8 +1535,8 @@
     "type": "AWS",
     "station_id": "468029FE",
     "table_name": "Gangothri",
-    "lat": 29.698900780122944,
-    "lon": 79.61389777771431
+    "lat": 30.900824,
+    "lon": 78.991302
   },
   {
     "station_name": "Naitwar",
@@ -1540,8 +1544,8 @@
     "type": "AWS",
     "station_id": "468012B6",
     "table_name": "Naitwar",
-    "lat": 29.60126992245526,
-    "lon": 79.3467136385766
+    "lat": 30.652124,
+    "lon": 79.106869
   },
   {
     "station_name": "Sankri",
@@ -1549,7 +1553,7 @@
     "type": "AWS",
     "station_id": "46800F12",
     "table_name": "Sankri",
-    "lat": 29.51594559884633,
-    "lon": 79.53667431473534
+    "lat": 30.619631,
+    "lon": 78.556949
   }
 ]

@@ -13,3 +13,135 @@
 
 2025-12-09 19:09:05 +05:30:   [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
 2025-12-09 19:09:05 +05:30: [2m  [32m➜[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
+2025-12-15 11:59:15 +05:30: 
+  [32m[1mVITE[22m v7.1.10[39m  [2mready in [0m[1m331[22m[2m[0m ms[22m
+
+2025-12-15 11:59:15 +05:30:   [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
+2025-12-15 11:59:15 +05:30: [2m  [32m➜[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
+2025-12-15 12:09:19 +05:30: 
+  [32m[1mVITE[22m v7.1.10[39m  [2mready in [0m[1m336[22m[2m[0m ms[22m
+
+2025-12-15 12:09:19 +05:30:   [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
+2025-12-15 12:09:19 +05:30: [2m  [32m➜[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
+2025-12-15 12:14:47 +05:30: 
+  [32m[1mVITE[22m v7.1.10[39m  [2mready in [0m[1m351[22m[2m[0m ms[22m
+
+2025-12-15 12:14:47 +05:30:   [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
+2025-12-15 12:14:47 +05:30: [2m  [32m➜[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
+2025-12-15 12:28:10 +05:30: 
+  [32m[1mVITE[22m v7.1.10[39m  [2mready in [0m[1m318[22m[2m[0m ms[22m
+
+2025-12-15 12:28:10 +05:30:   [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
+2025-12-15 12:28:10 +05:30: [2m  [32m➜[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
+2025-12-15 12:38:46 +05:30: [2m12:38:46 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mfifteen-min-dashboard.html[22m
+2025-12-15 12:40:59 +05:30: [2m12:40:59 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mfifteen-min-dashboard.html[22m
+2025-12-15 12:40:59 +05:30: [2m12:40:59 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mfifteen-min-dashboard.js[22m
+2025-12-15 12:42:18 +05:30: [2m12:42:18 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mindex.html[22m
+2025-12-15 12:42:18 +05:30: [2m12:42:18 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mmain.js[22m
+2025-12-15 12:43:51 +05:30: [2m12:43:51 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mindex.html[22m
+2025-12-15 12:43:51 +05:30: [2m12:43:51 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mmain.js[22m
+2025-12-15 13:07:34 +05:30: 
+  [32m[1mVITE[22m v7.1.10[39m  [2mready in [0m[1m389[22m[2m[0m ms[22m
+
+2025-12-15 13:07:34 +05:30:   [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
+2025-12-15 13:07:34 +05:30: [2m  [32m➜[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
+2025-12-15 13:34:00 +05:30: [2m1:34:00 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mrainfall-heatmap-new.html[22m
+2025-12-15 13:34:01 +05:30: [2m1:34:01 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mrainfall-heatmap-new.html[22m
+2025-12-15 13:34:18 +05:30: [2m1:34:18 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mrainfall-heatmap.js[22m
+2025-12-15 13:34:28 +05:30: [2m1:34:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mrainfall-heatmap.js[22m
+2025-12-15 13:34:48 +05:30: [2m1:34:48 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mrainfall-heatmap.js[22m
+2025-12-15 13:34:55 +05:30: [2m1:34:55 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mrainfall-heatmap-old.html[22m
+2025-12-15 13:34:55 +05:30: [2m1:34:55 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mrainfall-heatmap.html[22m
+2025-12-15 13:34:56 +05:30: [2m1:34:56 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mrainfall-heatmap-new.html[22m
+2025-12-15 13:35:27 +05:30: [2m1:35:27 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mrainfall-heatmap.js[22m
+2025-12-15 13:37:02 +05:30: [2m1:37:02 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mrainfall-heatmap.js[22m
+2025-12-15 13:37:10 +05:30: [2m1:37:10 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mrainfall-heatmap.js[22m
+2025-12-15 13:41:34 +05:30: 
+  [32m[1mVITE[22m v7.1.10[39m  [2mready in [0m[1m562[22m[2m[0m ms[22m
+
+2025-12-15 13:41:34 +05:30:   [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
+2025-12-15 13:41:34 +05:30: [2m  [32m➜[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
+2025-12-15 13:41:48 +05:30: 
+  [32m[1mVITE[22m v7.1.10[39m  [2mready in [0m[1m323[22m[2m[0m ms[22m
+
+2025-12-15 13:41:48 +05:30:   [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
+2025-12-15 13:41:48 +05:30: [2m  [32m➜[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
+2025-12-15 13:43:15 +05:30: [2m1:43:15 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mrainfall-heatmap.js[22m
+2025-12-15 13:43:21 +05:30: [2m1:43:21 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mrainfall-heatmap.js[22m
+2025-12-15 13:44:53 +05:30: [2m1:44:53 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mrainfall-heatmap.js[22m
+2025-12-15 13:46:23 +05:30: [2m1:46:23 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mrainfall-heatmap.js[22m
+2025-12-15 13:47:10 +05:30: 
+  [32m[1mVITE[22m v7.1.10[39m  [2mready in [0m[1m326[22m[2m[0m ms[22m
+
+2025-12-15 13:47:10 +05:30:   [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
+2025-12-15 13:47:10 +05:30: [2m  [32m➜[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
+2025-12-15 13:59:45 +05:30: [2m1:59:45 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mrainfall-heatmap.html[22m
+2025-12-15 14:49:18 +05:30: [2m2:49:18 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mrainfall-heatmap.js[22m
+2025-12-15 14:49:29 +05:30: [2m2:49:29 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mrainfall-heatmap.js[22m
+2025-12-15 14:49:48 +05:30: [2m2:49:48 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mrainfall-heatmap.js[22m
+2025-12-15 14:49:48 +05:30: [2m2:49:48 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mrainfall-heatmap.js[22m
+2025-12-15 14:49:53 +05:30: [2m2:49:53 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mrainfall-heatmap.js[22m
+2025-12-15 14:59:10 +05:30: [2m2:59:10 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mrainfall-heatmap.js[22m
+2025-12-15 14:59:19 +05:30: [2m2:59:19 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mrainfall-heatmap.js[22m
+2025-12-15 14:59:58 +05:30: [2m2:59:58 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mrainfall-heatmap.js[22m
+2025-12-15 15:11:01 +05:30: [2m3:11:01 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mrainfall-heatmap.js[22m
+2025-12-15 23:04:11 +05:30: [2m11:04:11 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdaily-rain-new.html[22m
+2025-12-15 23:04:13 +05:30: [2m11:04:13 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdaily-rain-new.html[22m
+2025-12-15 23:07:05 +05:30: [2m11:07:05 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdaily-rain-new.html[22m
+2025-12-15 23:08:36 +05:30: [2m11:08:36 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdaily-rain.html[22m
+2025-12-15 23:09:35 +05:30: [2m11:09:35 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdaily-rain.html[22m
+2025-12-15 23:09:38 +05:30: [2m11:09:38 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdaily-rain.js[22m
+2025-12-15 23:09:47 +05:30: [2m11:09:47 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdaily-rain.js[22m
+2025-12-15 23:09:54 +05:30: [2m11:09:54 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdaily-rain.js[22m
+2025-12-15 23:09:54 +05:30: [2m11:09:54 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdaily-rain.js[22m
+2025-12-15 23:09:54 +05:30: [2m11:09:54 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdaily-rain.js[22m
+2025-12-15 23:10:12 +05:30: [2m11:10:12 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdaily-rain.js[22m
+2025-12-15 23:10:12 +05:30: [2m11:10:12 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdaily-rain.js[22m
+2025-12-15 23:10:18 +05:30: [2m11:10:18 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdaily-rain.js[22m
+2025-12-15 23:10:25 +05:30: [2m11:10:25 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdaily-rain.js[22m
+2025-12-15 23:10:44 +05:30: [2m11:10:44 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdaily-rain.js[22m
+2025-12-15 23:11:30 +05:30: [2m11:11:30 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdaily-rain.js[22m
+2025-12-15 23:13:55 +05:30: [2m11:13:55 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdaily-rain.js[22m
+2025-12-15 23:14:01 +05:30: [2m11:14:01 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdaily-rain.js[22m
+2025-12-15 23:24:26 +05:30: 
+  [32m[1mVITE[22m v7.1.10[39m  [2mready in [0m[1m332[22m[2m[0m ms[22m
+
+2025-12-15 23:24:26 +05:30:   [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
+2025-12-15 23:24:26 +05:30: [2m  [32m➜[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
+2025-12-15 23:29:19 +05:30: [2m11:29:19 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdaily-rain.html[22m
+2025-12-15 23:29:28 +05:30: [2m11:29:28 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdaily-rain.js[22m
+2025-12-15 23:29:59 +05:30: [2m11:29:59 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdaily-rain.html[22m
+2025-12-15 23:29:59 +05:30: [2m11:29:59 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdaily-rain.js[22m
+2025-12-15 23:30:08 +05:30: 
+  [32m[1mVITE[22m v7.1.10[39m  [2mready in [0m[1m333[22m[2m[0m ms[22m
+
+2025-12-15 23:30:08 +05:30:   [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
+2025-12-15 23:30:08 +05:30: [2m  [32m➜[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
+2025-12-15 23:35:42 +05:30: [2m11:35:42 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdaily-rain.html[22m
+2025-12-15 23:35:55 +05:30: [2m11:35:55 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdaily-rain.html[22m
+2025-12-15 23:36:32 +05:30: [2m11:36:32 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdaily-rain.js[22m
+2025-12-15 23:36:41 +05:30: [2m11:36:41 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdaily-rain.js[22m
+2025-12-15 23:37:15 +05:30: [2m11:37:15 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdaily-rain.html[22m
+2025-12-15 23:37:15 +05:30: [2m11:37:15 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdaily-rain.js[22m
+2025-12-15 23:37:47 +05:30: 
+  [32m[1mVITE[22m v7.1.10[39m  [2mready in [0m[1m360[22m[2m[0m ms[22m
+
+2025-12-15 23:37:47 +05:30:   [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
+2025-12-15 23:37:47 +05:30: [2m  [32m➜[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
+2025-12-15 23:47:07 +05:30: 
+  [32m[1mVITE[22m v7.1.10[39m  [2mready in [0m[1m1906[22m[2m[0m ms[22m
+
+2025-12-15 23:47:07 +05:30:   [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
+2025-12-15 23:47:07 +05:30: [2m  [32m➜[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
+2025-12-15 23:49:04 +05:30: 
+  [32m[1mVITE[22m v7.1.10[39m  [2mready in [0m[1m354[22m[2m[0m ms[22m
+
+2025-12-15 23:49:04 +05:30:   [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
+2025-12-15 23:49:04 +05:30: [2m  [32m➜[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
+2025-12-16 00:06:12 +05:30: 
+  [32m[1mVITE[22m v7.1.10[39m  [2mready in [0m[1m337[22m[2m[0m ms[22m
+
+2025-12-16 00:06:12 +05:30:   [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
+2025-12-16 00:06:12 +05:30: [2m  [32m➜[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
+2025-12-16 00:12:02 +05:30: [2m12:12:02 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mfifteen-min-dashboard.html[22m
+2025-12-16 00:12:09 +05:30: [2m12:12:09 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mfifteen-min-dashboard.html[22m

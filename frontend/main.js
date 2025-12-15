@@ -105,22 +105,34 @@ function renderMarkers() {
       return;
     }
 
-    // Determine status (inactive = red, others = green)
+    // Determine status (inactive = red, alert = orange, others = green)
     let status = 'active';
+    let hasAlert = false;
     if (statusData) {
       // Try to find this station in inactive list
       const isInactive = statusData.inactive?.stations?.some(s => s.table_name === station.table_name);
-      if (isInactive) status = 'inactive';
+      if (isInactive) {
+        status = 'inactive';
+      } else {
+        // Check if station has alerts
+        const hasAlerts = statusData.alerts?.stations?.some(s => s.table_name === station.table_name);
+        if (hasAlerts) {
+          status = 'alert';
+          hasAlert = true;
+        }
+      }
     }
 
-    const marker = L.circleMarker([station.latitude, station.longitude], {
-      radius: 6,
-      fillColor: status === 'inactive' ? '#dc3545' : '#28a745', // red for inactive, green for others
-      color: '#fff',
-      weight: 1,
-      opacity: 1,
-      fillOpacity: 0.8
+    const isPulsing = status === 'inactive';
+    const icon = L.divIcon({
+      className: 'pin-wrapper',
+      iconSize: [22, 30],
+      iconAnchor: [11, 30],
+      popupAnchor: [0, -24],
+      html: `<div class="pin ${status} ${isPulsing ? 'pulse' : ''}"></div>`
     });
+
+    const marker = L.marker([station.latitude, station.longitude], { icon });
 
     // Build popup with available fields
     let popupContent = `<b>${station.station_name || station.table_name}</b><br>`;
